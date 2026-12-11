@@ -1,0 +1,128 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\App\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\App\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\App\\admin\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\App\\admin\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\App\\layout.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\App\\layout.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\components\\Navbar.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\Navbar.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\components\\WalletContextProvider.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\WalletContextProvider.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\Config\\pricing.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\Config\\pricing.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\App\\page.tsx",
+              "RelativeDocumentMoniker": "src\\App\\page.tsx",
+              "ToolTip": "C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\App\\page.tsx",
+              "RelativeToolTip": "src\\App\\page.tsx",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAcwDMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-12-11T23:07:46.028Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\App\\admin\\page.tsx",
+              "RelativeDocumentMoniker": "src\\App\\admin\\page.tsx",
+              "ToolTip": "C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\App\\admin\\page.tsx",
+              "RelativeToolTip": "src\\App\\admin\\page.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-12-11T23:05:21.093Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "layout.tsx",
+              "DocumentMoniker": "C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\App\\layout.tsx",
+              "RelativeDocumentMoniker": "src\\App\\layout.tsx",
+              "ToolTip": "C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\App\\layout.tsx",
+              "RelativeToolTip": "src\\App\\layout.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-12-11T23:04:09.212Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Navbar.tsx",
+              "DocumentMoniker": "C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\components\\Navbar.tsx",
+              "RelativeDocumentMoniker": "src\\components\\Navbar.tsx",
+              "ToolTip": "C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\components\\Navbar.tsx",
+              "RelativeToolTip": "src\\components\\Navbar.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-12-11T23:01:23.322Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "WalletContextProvider.tsx",
+              "DocumentMoniker": "C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\components\\WalletContextProvider.tsx",
+              "RelativeDocumentMoniker": "src\\components\\WalletContextProvider.tsx",
+              "ToolTip": "C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\components\\WalletContextProvider.tsx",
+              "RelativeToolTip": "src\\components\\WalletContextProvider.tsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-12-11T22:59:09.082Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "pricing.ts",
+              "DocumentMoniker": "C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\Config\\pricing.ts",
+              "RelativeDocumentMoniker": "src\\Config\\pricing.ts",
+              "ToolTip": "C:\\Users\\nates\\Radiant-Carbon\\radiant-carbon\\src\\Config\\pricing.ts",
+              "RelativeToolTip": "src\\Config\\pricing.ts",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-12-11T22:57:21.86Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
