@@ -195,7 +195,6 @@ required
 type = "number"
 min = { 1}
 value = { supply }
-
 onChange = {(e) => setSupply(e.target.value)}
 className = "w-full rounded-xl border border-purple-900/50 bg-[#05030a] px-4 py-3 font-mono text-sm text-white focus:border-purple-500 focus:outline-none"
 required
@@ -204,11 +203,12 @@ required
     </div>
 
     < div >
-    <label className="block font-mono text-xs text-zinc-400 mb-1.5" > DESCRIPTION </label>
+    <label className="block font-mono text-xs text-zinc-400 mb-1.5" >
+        DESCRIPTION
+        </label>
         < textarea
 rows = { 3}
-placeholder = "Project lore, utility, or community mission..."
-value = { description }
+placeholder = "Project lore, utility, or community mission..."value = { description }
 onChange = {(e) => setDescription(e.target.value)}
 className = "w-full rounded-xl border border-purple-900/50 bg-[#05030a] px-4 py-3 text-sm text-white focus:border-purple-500 focus:outline-none"
     />
