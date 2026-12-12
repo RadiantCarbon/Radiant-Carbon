@@ -172,13 +172,10 @@ export default function MarketTerminalPage() {
     const isPositiveTrend = chartGeometry
         ? chartGeometry.isPositive
         : (activeStats?.changePct ?? 0) >= 0;
-    const displayPrice = hoveredPoint ? hoveredPoint.close : activeStats?.price;
-    const isPositiveTrend = chartGeometry
-        ? chartGeometry.isPositive
-        : (activeStats?.changePct ?? 0) >= 0;
     const isActiveUp = (activeStats?.changePct ?? 0) >= 0;
 
     return (
+
         <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 space-y-12">
             <section className="relative w-full overflow-hidden rounded-3xl border border-purple-800/40 bg-gradient-to-b from-[#110a24]/90 via-[#090612]/95 to-[#05030a] p-6 sm:p-10 shadow-[0_0_60px_rgba(126,34,206,0.18)]">
                 {/* Top Terminal Banner */}
