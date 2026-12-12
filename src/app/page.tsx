@@ -89,7 +89,7 @@ export default function HomePage() {
                 <span className="inline-flex items-center gap-2 font-mono text-xl text-white">
                     <span className="text-xl leading-none text-purple-400" aria-hidden="true" >•</span>
                         <span> PLATFORM ARCHITECTURE </span>
-                            <span className = "text-xl leading-none text-purple-400" aria - hidden="true" >•</span>
+                            <span className = "text-xl leading-none text-purple-400" aria-hidden="true" >•</span>
                                 <span> FEATURES </span>
                                 </span>
                                 </h2>
