@@ -6,8 +6,6 @@ import { useConnection, useWallet } from '@solana/wallet-adapter-react';
 import {
     Rocket,
     Upload,
-    ShieldAlert,
-    CheckCircle2,
     Loader2,
     Globe,
     Sparkles,
@@ -112,6 +110,33 @@ export default function CreateTokenPage() {
             setStatusStep('');
         }
     }
+
+    const authorityOptions = [
+        {
+            id: 'freeze',
+            title: 'Revoke Freeze',
+            desc: 'Required before launching Raydium liquidity pools.',
+            checked: revokeFreeze,
+            toggle: () => setRevokeFreeze(!revokeFreeze),
+            price: SOL_PRICING.REVOKE_FREEZE,
+        },
+        {
+            id: 'mint',
+            title: 'Revoke Mint',
+            desc: 'Hard-caps supply forever. Disables future minting.',
+            checked: revokeMint,
+            toggle: () => setRevokeMint(!revokeMint),
+            price: SOL_PRICING.REVOKE_MINT,
+        },
+        {
+            id: 'update',
+            title: 'Revoke Update',
+            desc: 'Makes token name, ticker & artwork permanently immutable.',
+            checked: revokeUpdate,
+            toggle: () => setRevokeUpdate(!revokeUpdate),
+            price: SOL_PRICING.REVOKE_UPDATE,
+        },
+    ];
 
     return (
         <div className= "mx-auto max-w-6xl px-4 py-10 sm:px-6" >
@@ -240,16 +265,15 @@ className = "hidden"
         <Globe className="h-4 w-4" />
               02 // SOCIAL EXTENSIONS (OPTIONAL)
             </h2>
-            < div className = "grid gap-4 sm:grid-cols-3" >
-                <input
-                type="url"
+    < input
+type = "url"
 placeholder = "Website (https://...)"
 value = { website }
 onChange = {(e) => setWebsite(e.target.value)}
 className = "rounded-xl border border-purple-900/50 bg-[#05030a] px-3.5 py-2.5 text-xs text-white focus:border-purple-500 focus:outline-none"
     />
     <input
-                type="url"
+type="url"
 placeholder = "X / Twitter URL"
 value = { twitter }
 onChange = {(e) => setTwitter(e.target.value)}
@@ -274,46 +298,21 @@ className = "rounded-xl border border-purple-900/50 bg-[#05030a] px-3.5 py-2.5 t
 ALSO AVAILABLE IN TOKEN CENTER
 
 {
-    [
-        {
-            id: 'freeze',
-            title: 'Revoke Freeze',
-            desc: 'Required before launching Raydium liquidity pools.',
-            checked: revokeFreeze,
-            toggle: () => setRevokeFreeze(!revokeFreeze),
-            price: SOL_PRICING.REVOKE_FREEZE,
-        },
-        {
-            id: 'mint',
-            title: 'Revoke Mint',
-            desc: 'Hard-caps supply forever. Disables future minting.',
-            checked: revokeMint,
-            toggle: () => setRevokeMint(!revokeMint),
-            price: SOL_PRICING.REVOKE_MINT,
-        },
-        {
-            id: 'update',
-            title: 'Revoke Update',
-            desc: 'Makes token name, ticker & artwork permanently immutable.',
-            checked: revokeUpdate,
-            toggle: () => setRevokeUpdate(!revokeUpdate),
-            price: SOL_PRICING.REVOKE_UPDATE,
-        },
-    ].map((opt) => (
-        <button
-type= "button"
-key = { opt.id }
-onClick = { opt.toggle }
-className = { flex flex- col justify - between rounded - xl border p - 4 text - left transition ${ opt.checked ? 'border-purple-500 bg-purple-600/15 shadow-[0_0_20px_rgba(168,85,247,0.2)]' : 'border-purple-950/60 bg-[#05030a] hover:border-purple-800' }}
->
+    authorityOptions.map((opt) => {
+        const buttonClasses = opt.checked
+            ? 'flex flex-col justify-between rounded-xl border border-purple-500 bg-purple-600/15 p-4 text-left transition shadow-[0_0_20px_rgba(168,85,247,0.2)]'
+            : 'flex flex-col justify-between rounded-xl border border-purple-950/60 bg-[#05030a] p-4 text-left transition hover:border-purple-800';
+        return (
 
-    { opt.title }
 
-    + { opt.price } SOL
 
-{ opt.desc }
-{
-    opt.checked ? (
+            { opt.title }
+
+            + { opt.price } SOL
+
+        { opt.desc }
+        {
+            opt.checked ? (
 ● LOCK ENABLED
 ) : (
 ○ RETAIN AUTHORITY
@@ -321,7 +320,8 @@ className = { flex flex- col justify - between rounded - xl border p - 4 text - 
 }
 
 
-))}
+);
+})}
 
 {
     error && (
@@ -356,25 +356,28 @@ className = { flex flex- col justify - between rounded - xl border p - 4 text - 
 
 
 
+
 LIVE ON - CHAIN PREVIEW
 {
     logoPreview ? (
 
     ): (
-
             LOGO
-
         )}
 { name || 'Token Name' }
+
+
 ${ symbol || 'TICKER' }
+
+
 Supply: { Number(supply || 0).toLocaleString() }
+
+
 {/* Fee Breakdown */ }
 
 
 Base Token Creation
-
 { SOL_PRICING.CREATE_TOKEN } SOL
-
 {
     revokeFreeze && (
 
