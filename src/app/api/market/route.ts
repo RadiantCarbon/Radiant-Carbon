@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 
-export const dynamic = "force-dynamic";
-
 const ASSETS = [
     { id: "BTC-USD", sym: "BTC" },
     { id: "ETH-USD", sym: "ETH" },
