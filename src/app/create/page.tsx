@@ -297,7 +297,7 @@ ALSO AVAILABLE IN TOKEN CENTER
                 ? "border-purple-500 bg-purple-600/15 shadow-[0_0_20px_rgba(168,85,247,0.2)]"
                 : "border-purple-950/60 bg-[#05030a] hover:border-purple-800"
             }`}
-      >
+    >
     <div className="flex w-full items-center justify-between" >
         <span className="font-semibold text-white" > { opt.title } </span>
             < span className = "text-xs font-medium text-purple-400" >
@@ -311,28 +311,24 @@ ALSO AVAILABLE IN TOKEN CENTER
                             {
                                 opt.checked ? (
                                     <span className= "text-emerald-400" >● LOCK ENABLED</ span >
-          ) : (
+            ) : (
     <span className= "text-zinc-500" >○ RETAIN AUTHORITY </span>
-          )}
+            )}
 </div>
     </button>
-    ))}
-
-}
-
-
 ))}
 
 {
     error && (
-
-
+        <div className="rounded-xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-sm text-red-300" >
         { error }
-
-    )
+            </div>
+)
 }
+
 {
     statusStep && (
+
 
 
         { statusStep }
