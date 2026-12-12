@@ -144,7 +144,7 @@ export default function HomePage() {
             <h2 className="font-mono text-xl font-bold text-white" >
                 <span className="inline-flex items-center gap-2 font-mono text-xl text-white" >
                     <span className="h-4 w-4 text-xl leading-none text-purple-400" >•</span>
-                        < span > TRANSPARENT ON - CHAIN FEE SCHEDULE </span>
+                        < span > TRANSPARENT ON-CHAIN FEE SCHEDULE </span>
                             </span>
                             </h2>
                             </div>
