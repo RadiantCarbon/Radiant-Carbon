@@ -83,14 +83,14 @@ export default function HomePage() {
       </section>
 
       {/* Platform Capabilities Grid */}
-    <section className="space-y-6" >
-        <div className="flex items-center justify-between" >
-            <h2 className="font-mono text-xl font-bold text-white" >
-                <span className="inline-flex items-center gap-2 font-mono text-xl text-white" >
-                    <span className="text-xl leading-none text-purple-400" aria - hidden="true" >•</span>
-                        < span > PLATFORM ARCHITECTURE </span>
-                            < span className = "text-xl leading-none text-purple-400" aria - hidden="true" >•</span>
-                                < span > FEATURES </span>
+    <section className="space-y-6">
+        <div className="flex items-center justify-between">
+            <h2 className="font-mono text-xl font-bold text-white">
+                <span className="inline-flex items-center gap-2 font-mono text-xl text-white">
+                    <span className="text-xl leading-none text-purple-400" aria-hidden="true" >•</span>
+                        <span> PLATFORM ARCHITECTURE </span>
+                            <span className = "text-xl leading-none text-purple-400" aria - hidden="true" >•</span>
+                                <span> FEATURES </span>
                                 </span>
                                 </h2>
 
