@@ -359,6 +359,7 @@ export default function MarketTerminalPage() {
                         </div>
                     ) : (
                         <svg
+
                             viewBox={"0 0 " + chartGeometry.width + " " + chartGeometry.height}
                             className="h-full w-full overflow-visible"
                             preserveAspectRatio="none"
