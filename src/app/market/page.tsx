@@ -527,6 +527,6 @@ export default function MarketTerminalPage() {
                 </div>
             </div>
         </div>
-    </main >
+    </main>
   );
 }
