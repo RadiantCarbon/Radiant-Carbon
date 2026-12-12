@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 import { SOL_PRICING } from '@/config/pricing';
 import { uploadTokenMetadataToIpfs } from '@/lib/ipfs';
-import { createSolanaToken } from '@/lib/solanaTokenOps';
+import { createSolanaToken } from '@/lib/SolanaTokenOps';
 
 export default function CreateTokenPage() {
     const router = useRouter();
