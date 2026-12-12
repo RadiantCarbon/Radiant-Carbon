@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
     TrendingUp,
     TrendingDown,
-    Activity,
     RefreshCw,
     ArrowUpRight,
     Rocket,
@@ -13,7 +12,7 @@ import {
 } from "lucide-react";
 
 interface AssetConfig {
-    id: string; // Coinbase product ID
+    id: string;
     pair: string;
     symbol: string;
     name: string;
@@ -32,10 +31,10 @@ const ASSETS: AssetConfig[] = [
 type Timeframe = "1H" | "24H" | "7D" | "30D";
 
 const TIMEFRAME_CONFIG: Record<Timeframe, { granularity: number; limit: number }> = {
-    "1H": { granularity: 60, limit: 60 },      // 1-min candles (60 pts)
-    "24H": { granularity: 900, limit: 96 },    // 15-min candles (96 pts)
-    "7D": { granularity: 3600, limit: 168 },   // 1-hr candles (168 pts)
-    "30D": { granularity: 21600, limit: 120 }, // 6-hr candles (120 pts)
+    "1H": { granularity: 60, limit: 60 },
+    "24H": { granularity: 900, limit: 96 },
+    "7D": { granularity: 3600, limit: 168 },
+    "30D": { granularity: 21600, limit: 120 },
 };
 
 interface TickerStats {
@@ -53,7 +52,7 @@ interface CandlePoint {
 }
 
 export default function MarketTerminalPage() {
-    const [selectedAsset, setSelectedAsset] = useState<AssetConfig>(ASSETS[2]); // Default to SOL/USD
+    const [selectedAsset, setSelectedAsset] = useState<AssetConfig>(ASSETS[2]);
     const [timeframe, setTimeframe] = useState<Timeframe>("24H");
     const [tickers, setTickers] = useState<Record<string, TickerStats>>({});
     const [candles, setCandles] = useState<CandlePoint[]>([]);
@@ -61,7 +60,6 @@ export default function MarketTerminalPage() {
     const [loadingChart, setLoadingChart] = useState<boolean>(true);
     const [lastUpdated, setLastUpdated] = useState<string>("");
 
-    // Fetch live 24h ticker stats for all 6 pairs
     const fetchAllTickers = async () => {
         try {
             const results = await Promise.all(
@@ -93,13 +91,18 @@ export default function MarketTerminalPage() {
                 if (!isNaN(r.stats.price)) map[r.id] = r.stats;
             });
             setTickers(map);
-            setLastUpdated(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" }));
+            setLastUpdated(
+                new Date().toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                    second: "2-digit",
+                })
+            );
         } catch (err) {
             console.error("Failed to fetch market tickers:", err);
         }
     };
 
-    // Fetch historical candles for the active chart
     const fetchChartCandles = async (assetId: string, tf: Timeframe) => {
         setLoadingChart(true);
         try {
@@ -110,7 +113,6 @@ export default function MarketTerminalPage() {
             const raw: number[][] = await res.json();
 
             if (Array.isArray(raw)) {
-                // Coinbase returns [time, low, high, open, close, volume] newest first
                 const formatted = raw
                     .slice(0, limit)
                     .reverse()
@@ -127,29 +129,35 @@ export default function MarketTerminalPage() {
         }
     };
 
-    // Initial load + 15-second live ticker polling
     useEffect(() => {
         fetchAllTickers();
         const interval = setInterval(fetchAllTickers, 15000);
         return () => clearInterval(interval);
     }, []);
 
-    // Reload chart when asset or timeframe changes
     useEffect(() => {
         fetchChartCandles(selectedAsset.id, timeframe);
     }, [selectedAsset, timeframe]);
 
     const activeStats = tickers[selectedAsset.id];
 
-    // Format currency cleanly based on asset price magnitude
     const formatPrice = (val?: number) => {
         if (val === undefined || isNaN(val)) return "---";
         return val >= 100
-            ? val.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 })
-            : val.toLocaleString("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 3, maximumFractionDigits: 4 });
+            ? val.toLocaleString("en-US", {
+                style: "currency",
+                currency: "USD",
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+            })
+            : val.toLocaleString("en-US", {
+                style: "currency",
+                currency: "USD",
+                minimumFractionDigits: 3,
+                maximumFractionDigits: 4,
+            });
     };
 
-    // SVG Chart Geometry Calculations
     const chartGeometry = useMemo(() => {
         if (candles.length < 2) return null;
         const width = 900;
@@ -177,14 +185,25 @@ export default function MarketTerminalPage() {
         const areaPath = `${linePath} L ${width} ${height} L 0 ${height} Z`;
         const isPositive = candles[candles.length - 1].close >= candles[0].close;
 
-        return { width, height, points, linePath, areaPath, minPrice, maxPrice, isPositive };
+        return {
+            width,
+            height,
+            points,
+            linePath,
+            areaPath,
+            minPrice,
+            maxPrice,
+            isPositive,
+        };
     }, [candles]);
 
     const hoveredPoint =
         hoverIndex !== null && chartGeometry ? chartGeometry.points[hoverIndex] : null;
 
     const displayPrice = hoveredPoint ? hoveredPoint.close : activeStats?.price;
-    const isPositiveTrend = chartGeometry ? chartGeometry.isPositive : (activeStats?.changePct ?? 0) >= 0;
+    const isPositiveTrend = chartGeometry
+        ? chartGeometry.isPositive
+        : (activeStats?.changePct ?? 0) >= 0;
 
     return (
         <main className="min-h-screen bg-[#09090b] text-zinc-100 pb-20">
@@ -208,7 +227,8 @@ export default function MarketTerminalPage() {
 
                     <div className="flex items-center gap-3">
                         <div className="rounded-lg border border-zinc-800 bg-zinc-900/70 px-3 py-2 font-mono text-xs text-zinc-400">
-                            SYNCED: <span className="text-zinc-200">{lastUpdated || "CONNECTING..."}</span>
+                            SYNCED:{" "}
+                            <span className="text-zinc-200">{lastUpdated || "CONNECTING..."}</span>
                         </div>
                         <button
                             onClick={() => {
@@ -259,193 +279,201 @@ export default function MarketTerminalPage() {
                                 <div className="mt-3">
                                     <div className="font-mono text-lg font-semibold text-white">
                                         {formatPrice(stats?.price)}
-                                        {asset.name}
+                                    </div>
+                                    <div className="mt-0.5 text-xs text-zinc-500">{asset.name}</div>
+                                </div>
+                            </button>
+                        );
+                    })}
+                </div>
 
-
-                                        );
-})}
-                                        {/* Main Stock-Style Interactive Chart & Market Depth Panel /}
-
-{/ Left 2 Columns: Primary Price Chart /}
+                {/* Main Stock-Style Interactive Chart & Market Depth Panel */}
+                {/* Left 2 Columns: Primary Price Chart /}
 
 {/ Chart Header & Timeframe Switcher */}
 
 
 
-                                        {selectedAsset.name}
 
-                                        {selectedAsset.pair}
+                {selectedAsset.name}
 
-                                        {formatPrice(displayPrice)}
 
-                                        {activeStats && !hoveredPoint && (
-                                            <span
-                                                className={flex items-center gap-1 font-mono text-sm font-semibold ${ activeStats.changePct >= 0 ? "text-emerald-400" : "text-rose-400"}}
+                {selectedAsset.pair}
+
+                {formatPrice(displayPrice)}
+                {activeStats && !hoveredPoint && (
+                    <span
+                        className={flex items-center gap-1 font-mono text-sm font-semibold ${ activeStats.changePct >= 0 ? "text-emerald-400" : "text-rose-400"}}
 >
-                                        {activeStats.changePct >= 0 ? (
+                {activeStats.changePct >= 0 ? (
 
-                                        ): (
+                ): (
 
-                                            )}
-                                        {activeStats.changePct >= 0 ? "+" : ""}
-                                        {activeStats.changePct.toFixed(2)}% (24H)
+                    )}
+                {activeStats.changePct >= 0 ? "+" : ""}
+                {activeStats.changePct.toFixed(2)}% (24H)
 
 )}
-                                        {hoveredPoint && (
+                {hoveredPoint && (
 
-                                            {
-                                                new Date(hoveredPoint.timestamp).toLocaleString([], {
-                                                    month: "short",
-                                                    day: "numeric",
-                                                    hour: "2-digit",
-                                                    minute: "2-digit",
-                                                })
-                                            }
+                    {
+                        new Date(hoveredPoint.timestamp).toLocaleString([], {
+                            month: "short",
+                            day: "numeric",
+                            hour: "2-digit",
+                            minute: "2-digit",
+                        })
+                    }
 
-                                        )}
+                )}
 
-                                        {/* Timeframe Selector Buttons */}
+                {/* Timeframe Selector Buttons */}
 
-                                        {(["1H", "24H", "7D", "30D"] as Timeframe[]).map((tf) => (
-                                            <button
-                                                key={tf}
-                                                onClick={() => setTimeframe(tf)}
-                                                className={rounded - md px-3 py-1 font-mono text-xs font-semibold transition ${ timeframe === tf ? "bg-zinc-800 text-emerald-400" : "text-zinc-400 hover:text-zinc-200"}}
+                {(["1H", "24H", "7D", "30D"] as Timeframe[]).map((tf) => (
+                    <button
+                        key={tf}
+                        onClick={() => setTimeframe(tf)}
+                        className={rounded - md px-3 py-1 font-mono text-xs font-semibold transition ${ timeframe === tf ? "bg-zinc-800 text-emerald-400" : "text-zinc-400 hover:text-zinc-200"}}
 >
-                                        {tf}
+                {tf}
 
 ))}
 
-                                        {/* Interactive SVG Area Chart */}
+                {/* Interactive SVG Area Chart */}
 
-                                        {loadingChart || !chartGeometry ? (
+                {loadingChart || !chartGeometry ? (
 
+                    Loading {selectedAsset.pair} Market Data...
 
-                                            Loading {selectedAsset.pair} Market Data...
-
-                                        ) : (
-                                        <svg
-                                            viewBox={0 0 ${chartGeometry.width} ${chartGeometry.height}}
-                                        className="h-full w-full overflow-visible"
-                                        preserveAspectRatio="none"
-                                        onMouseLeave={() => setHoverIndex(null)}
-                                        onMouseMove={(e) => {
-                                            const rect = e.currentTarget.getBoundingClientRect();
-                                            const relX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
-                                            const idx = Math.round(relX * (chartGeometry.points.length - 1));
-                                            setHoverIndex(idx);
-                                        }}
+                ) : (
+                <svg
+                    viewBox={0 0 ${chartGeometry.width} ${chartGeometry.height}}
+                className="h-full w-full overflow-visible"
+                preserveAspectRatio="none"
+                onMouseLeave={() => setHoverIndex(null)}
+                onMouseMove={(e) => {
+                    const rect = e.currentTarget.getBoundingClientRect();
+                    const relX = Math.max(
+                        0,
+                        Math.min(1, (e.clientX - rect.left) / rect.width)
+                    );
+                    const idx = Math.round(
+                        relX * (chartGeometry.points.length - 1)
+                    );
+                    setHoverIndex(idx);
+                }}
 >
 
 
-                                        <stop
-                                            offset="0%"
-                                            stopColor={isPositiveTrend ? "#10b981" : "#f43f5e"}
-                                            stopOpacity="0.28"
-                                        />
-                                        <stop
-                                            offset="100%"
-                                            stopColor={isPositiveTrend ? "#10b981" : "#f43f5e"}
-                                            stopOpacity="0.0"
-                                        />
+                <stop
+                    offset="0%"
+                    stopColor={isPositiveTrend ? "#10b981" : "#f43f5e"}
+                    stopOpacity="0.28"
+                />
+                <stop
+                    offset="100%"
+                    stopColor={isPositiveTrend ? "#10b981" : "#f43f5e"}
+                    stopOpacity="0.0"
+                />
 
-                                        {/* Subtle Horizontal Grid Lines */}
-                                        {[0.2, 0.5, 0.8].map((ratio) => (
-                                            <line
-                                                key={ratio}
-                                                x1={0}
-                                                y1={chartGeometry.height * ratio}
-                                                x2={chartGeometry.width}
-                                                y2={chartGeometry.height * ratio}
-                                                stroke="#27272a"
-                                                strokeDasharray="4 4"
-                                                strokeWidth="1"
-                                            />
-                                        ))}
-                                        {/* Shaded Area Under Curve */}
-                                        {/* Main Price Line */}
-                                        <path
-                                            d={chartGeometry.linePath}
-                                            fill="none"
-                                            stroke={isPositiveTrend ? "#10b981" : "#f43f5e"}
-                                            strokeWidth="2.5"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                        {/* Interactive Hover Crosshair & Dot */}
-                                        {hoveredPoint && (
-
-
-                                            <circle
-                                                cx={hoveredPoint.x}
-                                                cy={hoveredPoint.y}
-                                                r="5"
-                                                fill={isPositiveTrend ? "#10b981" : "#f43f5e"}
-                                                stroke="#09090b"
-                                                strokeWidth="2"
-                                            />
-
-                                        )}
-
-)}
-                                        {/* Chart Range Footer */}
-                                        {chartGeometry && (
+                {/* Subtle Horizontal Grid Lines */}
+                {[0.2, 0.5, 0.8].map((ratio) => (
+                    <line
+                        key={ratio}
+                        x1={0}
+                        y1={chartGeometry.height * ratio}
+                        x2={chartGeometry.width}
+                        y2={chartGeometry.height * ratio}
+                        stroke="#27272a"
+                        strokeDasharray="4 4"
+                        strokeWidth="1"
+                    />
+                ))}
+                {/* Shaded Area Under Curve */}
+                {/* Main Price Line */}
+                <path
+                    d={chartGeometry.linePath}
+                    fill="none"
+                    stroke={isPositiveTrend ? "#10b981" : "#f43f5e"}
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                />
+                {/* Interactive Hover Crosshair & Dot */}
+                {hoveredPoint && (
 
 
-                                            PERIOD LOW:{" "}
-                                        {formatPrice(chartGeometry.minPrice)}
+                    <circle
+                        cx={hoveredPoint.x}
+                        cy={hoveredPoint.y}
+                        r="5"
+                        fill={isPositiveTrend ? "#10b981" : "#f43f5e"}
+                        stroke="#09090b"
+                        strokeWidth="2"
+                    />
 
-
-                                        PERIOD HIGH:{" "}
-                                        {formatPrice(chartGeometry.maxPrice)}
-
+                )}
 
 )}
-                                        {/* Right Column: Stock-Style Key Statistics & Token Launch CTA /}
+                {/* Chart Range Footer */}
+                {chartGeometry && (
+
+
+                    PERIOD LOW:{" "}
+
+                {formatPrice(chartGeometry.minPrice)}
+
+
+
+                PERIOD HIGH:{" "}
+
+                {formatPrice(chartGeometry.maxPrice)}
+
+
+
+)}
+                {/* Right Column: Stock-Style Key Statistics & Token Launch CTA /}
 
 {/ Key Telemetry Panel */}
 
 
 
 
-                                        24H Market Telemetry ({selectedAsset.symbol})
+                24H Market Telemetry ({selectedAsset.symbol})
 
-                                        24H OPEN
+                24H OPEN
 
-                                        {formatPrice(activeStats?.open24h)}
+                {formatPrice(activeStats?.open24h)}
 
+                24H HIGH
 
+                {formatPrice(activeStats?.high24h)}
 
-                                        24H HIGH
+                24H LOW
 
-                                        {formatPrice(activeStats?.high24h)}
+                {formatPrice(activeStats?.low24h)}
 
-
-
-                                        24H LOW
-
-                                        {formatPrice(activeStats?.low24h)}
+                24H VOLUME ({selectedAsset.symbol})
 
 
-
-                                        24H VOLUME ({selectedAsset.symbol})
-
-                                        {activeStats
-                                            ? activeStats.volume24h.toLocaleString("en-US", {
-                                                maximumFractionDigits: 2,
-                                            })
-                                            : "---"}
+                {activeStats
+                    ? activeStats.volume24h.toLocaleString("en-US", {
+                        maximumFractionDigits: 2,
+                    })
+                    : "---"}
 
 
 
-                                        {/* Integrated Ecosystem Call-To-Action Card */}
+                {/* Integrated Ecosystem Call-To-Action Card */}
 
 
-                                        Solana SPL Engine
+
+                Solana SPL Engine
 
 
-                                        Ready to Launch Your Own SPL Token?
-                                        Deploy a custom Solana token with instant IPFS metadata, authority locks, and full Command Center control in under 60 seconds.
-                                        Launch Token Creator
-                                        );
+                Ready to Launch Your Own SPL Token?
+                Deploy a custom Solana token with instant IPFS metadata, authority
+                locks, and full Command Center control in under 60 seconds.
+                Launch Token Creator
+                );
 }
