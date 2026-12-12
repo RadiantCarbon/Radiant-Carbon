@@ -425,7 +425,8 @@ Base Token Creation
             </p>
             </div>
             </div>
-            </div>
-            </div>
+    </div>
+    </div>
+    </div>
   );
 }

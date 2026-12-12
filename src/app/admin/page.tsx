@@ -766,7 +766,10 @@ className = "mt-5 w-full rounded-xl border border-rose-500/50 bg-rose-600/20 py-
         : txPending
             ? "Burning..."
         : "Burn Supply"}
- )}
+</button>
+    </form>
+    </section>
+            )}
 
 {/* TAB 3: METADATA EDITOR */ }
 {

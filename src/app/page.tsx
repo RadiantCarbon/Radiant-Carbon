@@ -163,7 +163,6 @@ export default function HomePage() {
               detail: 'Makes token name, ticker & artwork permanently immutable',
             },
           ].map((item) => (
-          ].map((item) => (
             <div
               key={item.title}
               className="rounded-2xl border border-purple-900/30 bg-[#05030a] p-5 flex flex-col justify-between"
