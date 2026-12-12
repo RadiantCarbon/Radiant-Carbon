@@ -2,7 +2,9 @@
   "ExpandedNodes": [
     "",
     "\\src",
-    "\\src\\app"
+    "\\src\\app",
+    "\\src\\app\\create"
   ],
+  "SelectedNode": "\\src\\app\\create\\page.tsx",
   "PreviewInSolutionExplorer": false
 }

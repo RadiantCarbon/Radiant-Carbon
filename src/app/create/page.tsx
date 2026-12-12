@@ -379,28 +379,35 @@ Base Token Creation
 
 {
     revokeFreeze && (
-
-        Revoke Freeze Authority
-            + { SOL_PRICING.REVOKE_FREEZE } SOL
-
+        <div className="flex items-center justify-between text-xs text-zinc-400" >
+            <span>Revoke Freeze Authority </span>
+                < span className = "font-mono text-purple-400" >
+                    + { SOL_PRICING.REVOKE_FREEZE } SOL
+                        </span>
+                        </div>
 )
 }
 {
     revokeMint && (
-
-        Revoke Mint Authority
-            + { SOL_PRICING.REVOKE_MINT } SOL
-
+        <div className="flex items-center justify-between text-xs text-zinc-400" >
+            <span>Revoke Mint Authority </span>
+                < span className = "font-mono text-purple-400" >
+                    + { SOL_PRICING.REVOKE_MINT } SOL
+                        </span>
+                        </div>
 )
 }
 {
     revokeUpdate && (
-
-        Revoke Update Authority
-            + { SOL_PRICING.REVOKE_UPDATE } SOL
-
+        <div className="flex items-center justify-between text-xs text-zinc-400" >
+            <span>Revoke Update Authority </span>
+                < span className = "font-mono text-purple-400" >
+                    + { SOL_PRICING.REVOKE_UPDATE } SOL
+                        </span>
+                        </div>
 )
 }
+
 
 TOTAL FEE
 { totalCostSol } SOL
