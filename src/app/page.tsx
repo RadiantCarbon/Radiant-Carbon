@@ -138,47 +138,55 @@ export default function HomePage() {
         </section>
 
 
-      {/* Transparent Pricing Table */}
-      <section className="rounded-3xl border border-purple-900/40 bg-[#090612]/90 p-8">
-        <h2 className="font-mono text-lg font-bold text-white">
-          // TRANSPARENT ON-CHAIN FEE SCHEDULE
-        </h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 font-mono text-xs">
-             {[
-            {
-              title: 'BASE TOKEN CREATION',
-              price: SOL_PRICING.CREATE_TOKEN + ' SOL',
-              detail: 'SPL Mint + IPFS Logo/JSON + Initial Supply Delivery',
-            },
-            {
-              title: 'REVOKE FREEZE',
-              price: SOL_PRICING.REVOKE_FREEZE + ' SOL',
-              detail: 'Required before launching Raydium liquidity pools',
-            },
-            {
-              title: 'REVOKE MINT',
-              price: SOL_PRICING.REVOKE_MINT + ' SOL',
-              detail: 'Hard-caps supply forever & disables future minting',
-            },
-            {
-              title: 'REVOKE UPDATE',
-              price: SOL_PRICING.REVOKE_UPDATE + ' SOL',
-              detail: 'Makes token name, ticker & artwork permanently immutable',
-            },
+    {/* Transparent Pricing Table */ }
+    <section className="rounded-3xl border border-purple-900/40 bg-[#090612]/90 p-8" >
+        <div className="flex flex-wrap items-center justify-between gap-4" >
+            <h2 className="font-mono text-xl font-bold text-white" >
+                <span className="inline-flex items-center gap-2 font-mono text-xl text-white" >
+                    <span className="h-4 w-4 text-xl leading-none text-purple-400" >•</span>
+                        < span > TRANSPARENT ON - CHAIN FEE SCHEDULE </span>
+                            </span>
+                            </h2>
+                            </div>
+
+                            < div className = "mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 font-mono text-xs" >
+                            {
+                                [
+                                {
+                                    title: 'BASE TOKEN CREATION',
+                                    price: SOL_PRICING.CREATE_TOKEN + ' SOL',
+                                    detail: 'SPL Mint + IPFS Logo/JSON + Initial Supply Delivery',
+                                },
+                                {
+                                    title: 'REVOKE FREEZE',
+                                    price: SOL_PRICING.REVOKE_FREEZE + ' SOL',
+                                    detail: 'Required before launching Raydium liquidity pools',
+                                },
+                                {
+                                    title: 'REVOKE MINT',
+                                    price: SOL_PRICING.REVOKE_MINT + ' SOL',
+                                    detail: 'Hard-caps supply forever & disables future minting',
+                                },
+                                {
+                                    title: 'REVOKE UPDATE',
+                                    price: SOL_PRICING.REVOKE_UPDATE + ' SOL',
+                                    detail: 'Makes token name, ticker & artwork permanently immutable',
+                                },
           ].map((item) => (
-            <div
-              key={item.title}
-              className="rounded-2xl border border-purple-900/30 bg-[#05030a] p-5 flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-zinc-500">{item.title}</span>
-                <p className="mt-2 text-2xl font-extrabold text-purple-400">{item.price}</p>
-              </div>
-              <p className="mt-3 text-[11px] leading-relaxed text-zinc-400">{item.detail}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-    </div>
+                                    <div
+              key= { item.title }
+              className = "rounded-2xl border border-purple-900/30 bg-[#05030a] p-5 flex flex-col justify-between"
+                                    >
+                                    <div>
+                                    <span className="text-zinc-500" > { item.title } </span>
+                                < p className = "mt-2 text-2xl font-extrabold text-purple-400" > { item.price } </p>
+                                </div>
+                                < p className = "mt-3 text-[11px] leading-relaxed text-zinc-400" > { item.detail } </p>
+                                </div>
+                                ))
+                            }
+                                </div>
+                                </section>
+                                </div>
   );
 }
