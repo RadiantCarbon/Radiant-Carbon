@@ -172,9 +172,11 @@ required
     < div className = "grid gap-4 sm:grid-cols-2" >
         <div>
         <label className="block font-mono text-xs text-zinc-400 mb-1.5" >
-            DECIMALS(STANDARD: 9) *
-            </label>
-            < input
+    <div>
+    <label className="block font-mono text-xs text-zinc-400 mb-1.5" >
+        DECIMALS(STANDARD: 9) *
+        </label>
+        < input
 type = "number"
 min = { 0}
 max = { 9}
@@ -193,6 +195,7 @@ required
 type = "number"
 min = { 1}
 value = { supply }
+
 onChange = {(e) => setSupply(e.target.value)}
 className = "w-full rounded-xl border border-purple-900/50 bg-[#05030a] px-4 py-3 font-mono text-sm text-white focus:border-purple-500 focus:outline-none"
 required
@@ -423,6 +426,7 @@ Base Token Creation
     < p className = "mt-2 text-xs text-purple-400" >
         Automatically routes to your Token Center dashboard upon confirmation.
             </p>
+    </div>
     </div>
     </div>
     </form>
