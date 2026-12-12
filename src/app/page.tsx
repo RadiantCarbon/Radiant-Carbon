@@ -87,12 +87,11 @@ export default function HomePage() {
         <div className="flex items-center justify-between">
             <h2 className="font-mono text-xl font-bold text-white">
                 <span className="inline-flex items-center gap-2 font-mono text-xl text-white">
-                    <span className="text-xl leading-none text-purple-400" aria-hidden="true" >•</span>
-                        <span> PLATFORM ARCHITECTURE </span>
-                            <span className = "text-xl leading-none text-purple-400" aria-hidden="true" >•</span>
-                                <span> FEATURES </span>
-                                </span>
-                                </h2>
+                    <span className="text-xl leading-none text-purple-400" >•</span>
+                        <span> PLATFORM ARCHITECTURE & amp; FEATURES </span>
+                            </span>
+                            </h2>
+
 
           <span className="font-mono text-xs text-purple-400">NON-CUSTODIAL • SINGLE-TX</span>
         </div>
