@@ -357,12 +357,15 @@ ALSO AVAILABLE IN TOKEN CENTER
 LIVE ON - CHAIN PREVIEW
 {
     logoPreview ? (
-
-    ): (
-
-            LOGO
-
-        )}
+        <img
+    src= { logoPreview }
+    alt = "Token Logo Preview"
+    className = "h-16 w-16 rounded-full object-cover border border-purple-500/40"
+        />
+) : (
+        <span className= "text-xs font-semibold text-zinc-500" > LOGO </span>
+)
+}
 
 
 { name || 'Token Name' }
