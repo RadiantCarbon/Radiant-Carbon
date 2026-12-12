@@ -1,22 +1,23 @@
 import { NextResponse } from "next/server";
 
-const ASSETS = [
-    { id: "BTC-USD", sym: "BTC" },
-    { id: "ETH-USD", sym: "ETH" },
-    { id: "SOL-USD", sym: "SOL" },
-    { id: "XRP-USD", sym: "XRP" },
-    { id: "LTC-USD", sym: "LTC" },
-    { id: "BCH-USD", sym: "BCH" },
+const PAIRS = [
+    { id: "BTC-USD", kraken: "XXBTZUSD" },
+    { id: "ETH-USD", kraken: "XETHZUSD" },
+    { id: "SOL-USD", kraken: "SOLUSD" },
+    { id: "XRP-USD", kraken: "XXRPZUSD" },
+    { id: "LTC-USD", kraken: "XLTCZUSD" },
+    { id: "BCH-USD", kraken: "BCHUSD" },
 ];
 
-// Split domain string so nothing strips the "min-api." subdomain
-const API_HOST = ["https://min-api", "cryptocompare", "com"].join(".");
+const KRAKEN_HOST = ["https://api", "kraken", "com"].join(".");
 
 export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const asset = searchParams.get("asset") || "SOL-USD";
     const granularity = parseInt(searchParams.get("granularity") || "900", 10);
-    const sym = asset.split("-")[0] || "SOL";
+
+    const selected = PAIRS.find((p) => p.id === asset) || PAIRS[2];
+    const intervalMinutes = Math.max(1, Math.round(granularity / 60));
 
     const tickers: Record<
         string,
@@ -33,85 +34,68 @@ export async function GET(req: Request) {
     let candles: { timestamp: number; close: number }[] = [];
 
     try {
-        // 1. Fetch live 24H prices & stats for all 6 coins
-        const fsyms = ASSETS.map((a) => a.sym).join(",");
-        const statsUrl =
-            API_HOST + "/data/pricemultifull?fsyms=" + fsyms + "&tsyms=USD";
+        // 1. Fetch all 6 live tickers from Kraken in one request
+        const pairList = PAIRS.map((p) => p.kraken).join(",");
+        const tickerRes = await fetch(
+            KRAKEN_HOST + "/0/public/Ticker?pair=" + pairList,
+            { cache: "no-store" }
+        );
 
-        const statsRes = await fetch(statsUrl, { cache: "no-store" });
-        if (statsRes.ok) {
-            const statsJson = await statsRes.json();
-            const rawMap = statsJson?.RAW || {};
+        if (tickerRes.ok) {
+            const tickerJson = await tickerRes.json();
+            const result = tickerJson?.result || {};
 
-            ASSETS.forEach((item) => {
-                const usd = rawMap[item.sym]?.USD;
-                if (usd && typeof usd.PRICE === "number") {
+            PAIRS.forEach((item) => {
+                const info = result[item.kraken];
+                if (info && info.c && info.o) {
+                    const price = parseFloat(info.c[0]);
+                    const open24h = parseFloat(info.o);
+                    const high24h = parseFloat(info.h[1]);
+                    const low24h = parseFloat(info.l[1]);
+                    const volume24h = parseFloat(info.v[1]);
+                    const changePct =
+                        open24h > 0 ? ((price - open24h) / open24h) * 100 : 0;
+
                     tickers[item.id] = {
-                        price: usd.PRICE,
-                        open24h: usd.OPEN24HOUR || usd.PRICE,
-                        high24h: usd.HIGH24HOUR || usd.PRICE,
-                        low24h: usd.LOW24HOUR || usd.PRICE,
-                        volume24h: usd.VOLUME24HOUR || 0,
-                        changePct: usd.CHANGEPCT24HOUR || 0,
+                        price,
+                        open24h,
+                        high24h,
+                        low24h,
+                        volume24h,
+                        changePct,
                     };
                 }
             });
         }
 
-        // 2. Fetch historical chart candles for the selected coin
-        let histEndpoint = "histominute";
-        let aggregate = 15;
-        let limit = 96;
+        // 2. Fetch historical OHLC candles for the selected coin
+        const ohlcRes = await fetch(
+            KRAKEN_HOST +
+            "/0/public/OHLC?pair=" +
+            selected.kraken +
+            "&interval=" +
+            intervalMinutes,
+            { cache: "no-store" }
+        );
 
-        if (granularity === 60) {
-            histEndpoint = "histominute";
-            aggregate = 1;
-            limit = 60;
-        } else if (granularity === 900) {
-            histEndpoint = "histominute";
-            aggregate = 15;
-            limit = 96;
-        } else if (granularity === 3600) {
-            histEndpoint = "histohour";
-            aggregate = 1;
-            limit = 168;
-        } else {
-            histEndpoint = "histohour";
-            aggregate = 6;
-            limit = 120;
-        }
-
-        const candleUrl =
-            API_HOST +
-            "/data/v2/" +
-            histEndpoint +
-            "?fsym=" +
-            sym +
-            "&tsym=USD&limit=" +
-            limit +
-            "&aggregate=" +
-            aggregate;
-
-        const candleRes = await fetch(candleUrl, { cache: "no-store" });
-        if (candleRes.ok) {
-            const candleJson = await candleRes.json();
-            const list = candleJson?.Data?.Data;
-            if (Array.isArray(list)) {
-                candles = list
-                    .filter(
-                        (c: { close: number }) => typeof c.close === "number" && c.close > 0
-                    )
+        if (ohlcRes.ok) {
+            const ohlcJson = await ohlcRes.json();
+            const rawCandles = ohlcJson?.result?.[selected.kraken];
+            if (Array.isArray(rawCandles)) {
+                // Return newest-first so market/page.tsx .slice(0, limit).reverse() renders oldest -> newest
+                candles = rawCandles
+                    .slice(-170)
                     .reverse()
-                    .map((c: { time: number; close: number }) => ({
-                        timestamp: c.time * 1000,
-                        close: c.close,
+                    .map((c: [number, string, string, string, string]) => ({
+                        timestamp: c[0] * 1000,
+                        close: parseFloat(c[4]),
                     }));
             }
         }
 
         return NextResponse.json({ tickers, candles });
-    } catch (error) {
-        console.error("Market API error:", error);
+    } catch (err) {
+        console.error("Kraken market feed error:", err);
         return NextResponse.json({ tickers, candles }, { status: 200 });
     }
 }
