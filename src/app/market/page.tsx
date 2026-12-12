@@ -517,13 +517,28 @@ export default function MarketTerminalPage() {
 
                             {/* Integrated Radiant Carbon CTA Card */}
                             <div className="rounded-2xl border border-purple-500/30 bg-gradient-to-b from-purple-500/15 to-zinc-900/60 p-6">
-
-                                Radiant Carbon SPL Engine
-
-
-                                Ready to Launch Your Own SPL Token?
-                                Deploy a custom Solana token with instant IPFS metadata, authority
-                                locks, and full Command Center control in under 60 seconds.
-                                Launch Token Creator
-                                );
+                                <span className="inline-block rounded-full border border-purple-500/30 bg-purple-500/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-purple-300">
+                                    Radiant Carbon SPL Engine
+                                </span>
+                                <h3 className="mt-3 text-lg font-bold text-zinc-100">
+                                    Ready to Launch Your Own SPL Token?
+                                </h3>
+                                <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                                    Deploy a custom Solana token with instant IPFS metadata, authority
+                                    locks, and full Command Center control in under 60 seconds.
+                                </p>
+                                <Link
+                                    href="/create"
+                                    className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white transition hover:bg-purple-500"
+                                >
+                                    <Rocket className="h-4 w-4" />
+                                    Launch Token Creator
+                                    <ArrowUpRight className="h-4 w-4" />
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </main>
+    );
 }
