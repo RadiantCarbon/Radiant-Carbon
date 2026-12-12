@@ -380,16 +380,26 @@ export default function MarketTerminalPage() {
 
                                     <path d={chartGeometry.areaPath} fill="url(#chartGradient)" />
 
-                                        <path d={chartGeometry.linePath}
-                                            fill="none"
-                                            stroke={isPositiveTrend ? "#10b981" : "#f43f5e"}
-                                            strokeWidth="2.5"
-                                            strokeLinecap="round"
-                                            strokeLinejoin="round"
-                                        />
-                                        {hoveredPoint && (
+                                    <path
+                                        d={chartGeometry.linePath}
+                                        fill="none"
+                                        stroke={isPositiveTrend ? "#10b981" : "#f43f5e"}
+                                        strokeWidth="2.5"
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                    />
 
-
+                                    {hoveredPoint && (
+                                        <g>
+                                            <line
+                                                x1={hoveredPoint.x}
+                                                y1={0}
+                                                x2={hoveredPoint.x}
+                                                y2={chartGeometry.height}
+                                                stroke="#a855f7"
+                                                strokeDasharray="3 3"
+                                                strokeWidth="1"
+                                            />
                                             <circle
                                                 cx={hoveredPoint.x}
                                                 cy={hoveredPoint.y}
@@ -398,75 +408,100 @@ export default function MarketTerminalPage() {
                                                 stroke="#05030a"
                                                 strokeWidth="2"
                                             />
+                                        </g>
+                                    )}
+                                </svg>
+                            )}
+                        </div>
 
-                                        )}
-
-)}
-                                        {/* Chart Range Footer */}
-                                        {chartGeometry && (
-
-
-                                            PERIOD LOW:{" "}
-
+                        {/* Chart Range Footer */}
+                        {chartGeometry && (
+                            <div className="mt-4 flex items-center justify-between border-t border-purple-950/50 pt-3 font-mono text-xs text-zinc-400">
+                                <span>
+                                    PERIOD LOW:{" "}
+                                    <strong className="text-zinc-200">
                                         {formatPrice(chartGeometry.minPrice)}
-
-
-
-                                        PERIOD HIGH:{" "}
-
+                                    </strong>
+                                </span>
+                                <span>
+                                    PERIOD HIGH:{" "}
+                                    <strong className="text-zinc-200">
                                         {formatPrice(chartGeometry.maxPrice)}
+                                    </strong>
+                                </span>
+                            </div>
+                        )}
+                    </div>
 
+                    {/* Right Column: Stock-Style Key Statistics & Token Launch CTA */}
+                    <div className="flex w-full flex-col justify-between gap-6">
+                        {/* Key Telemetry Panel */}
+                        <div className="rounded-2xl border border-purple-950/50 bg-zinc-900/30 p-6">
+                            <div className="flex items-center gap-2 border-b border-purple-950/50 pb-4">
+                                <BarChart3 className="h-4 w-4 text-purple-400" />
+                                <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-300">
+                                    24H Market Telemetry ({selectedAsset.symbol})
+                                </h3>
+                            </div>
 
-
-)}
-                                        {/* Right Column: Stock-Style Key Statistics & Token Launch CTA /}
-
-{/ Key Telemetry Panel */}
-
-
-
-
-                                        24H Market Telemetry ({selectedAsset.symbol})
-
-                                        24H OPEN
-
+                            <div className="mt-4 space-y-3.5 font-mono text-xs">
+                                <div className="flex items-center justify-between border-b border-purple-950/40 pb-2.5">
+                                    <span className="text-zinc-400">24H OPEN</span>
+                                    <span className="font-semibold text-zinc-100">
                                         {formatPrice(activeStats?.open24h)}
-
-
-
-                                        24H HIGH
-
+                                    </span>
+                                </div>
+                                <div className="flex items-center justify-between border-b border-purple-950/40 pb-2.5">
+                                    <span className="text-zinc-400">24H HIGH</span>
+                                    <span className="font-semibold text-emerald-400">
                                         {formatPrice(activeStats?.high24h)}
-
-
-
-                                        24H LOW
-
+                                    </span>
+                                </div>
+                                <div className="flex items-center justify-between border-b border-purple-950/40 pb-2.5">
+                                    <span className="text-zinc-400">24H LOW</span>
+                                    <span className="font-semibold text-rose-400">
                                         {formatPrice(activeStats?.low24h)}
-
-
-
-
+                                    </span>
+                                </div>
+                                <div className="flex items-center justify-between">
+                                    <span className="text-zinc-400">
                                         24H VOLUME ({selectedAsset.symbol})
-
-
+                                    </span>
+                                    <span className="font-semibold text-zinc-100">
                                         {activeStats
                                             ? activeStats.volume24h.toLocaleString("en-US", {
                                                 maximumFractionDigits: 2,
                                             })
                                             : "---"}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
 
-
-
-                                        {/* Integrated Radiant Carbon CTA Card */}
-
-
-                                        Radiant Carbon SPL Engine
-
-
-                                        Ready to Launch Your Own SPL Token?
-                                        Deploy a custom Solana token with instant IPFS metadata, authority
-                                        locks, and full Command Center control in under 60 seconds.
-                                        Launch Token Creator
-                                        );
+                        {/* Integrated Radiant Carbon CTA Card */}
+                        <div className="rounded-2xl border border-purple-500/30 bg-gradient-to-b from-purple-500/15 to-zinc-900/60 p-6">
+                            <span className="inline-block rounded-full border border-purple-500/30 bg-purple-500/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-purple-300">
+                                Radiant Carbon SPL Engine
+                            </span>
+                            <h3 className="mt-3 text-lg font-bold text-zinc-100">
+                                Ready to Launch Your Own SPL Token?
+                            </h3>
+                            <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                                Deploy a custom Solana token with instant IPFS metadata, authority
+                                locks, and full Command Center control in under 60 seconds.
+                            </p>
+                            <Link
+                                href="/create"
+                                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-purple-600 px-4 py-3 font-mono text-xs font-bold uppercase tracking-wider text-white transition hover:bg-purple-500"
+                            >
+                                <Rocket className="h-4 w-4" />
+                                Launch Token Creator
+                                <ArrowUpRight className="h-4 w-4" />
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    );
 }
