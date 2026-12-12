@@ -3,8 +3,10 @@
     "",
     "\\src",
     "\\src\\app",
-    "\\src\\app\\create"
+    "\\src\\app\\admin",
+    "\\src\\config",
+    "\\src\\lib"
   ],
-  "SelectedNode": "\\src\\app\\create\\page.tsx",
+  "SelectedNode": "\\src\\config\\pricing.ts",
   "PreviewInSolutionExplorer": false
 }
