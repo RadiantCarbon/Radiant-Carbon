@@ -298,34 +298,40 @@ export default function MarketTerminalPage() {
 
                 {selectedAsset.pair}
 
-                {formatPrice(displayPrice)}
-                {activeStats && !hoveredPoint && (
-= 0
-                        ? "flex items-center gap-1 font-mono text-sm font-semibold text-emerald-400"
-                        : "flex items-center gap-1 font-mono text-sm font-semibold text-rose-400"
-}
->
-                {activeStats.changePct >= 0 ? (
+                <div className="mt-2 flex items-baseline gap-3">
+                    <div className="font-mono text-3xl font-bold text-white sm:text-4xl">
+                        {formatPrice(displayPrice)}
+                    </div>
 
-                ): (
-
+                    {activeStats && !hoveredPoint && (
+                        <div
+                            className={
+                                activeStats.changePct >= 0
+                                    ? "flex items-center gap-1 font-mono text-sm font-semibold text-emerald-400"
+                                    : "flex items-center gap-1 font-mono text-sm font-semibold text-rose-400"
+                            }
+                        >
+                            {activeStats.changePct >= 0 ? (
+                                <TrendingUp className="h-4 w-4" />
+                            ) : (
+                                <TrendingDown className="h-4 w-4" />
+                            )}
+                            {activeStats.changePct >= 0 ? "+" : ""}
+                            {activeStats.changePct.toFixed(2)}% (24H)
+                        </div>
                     )}
-                {activeStats.changePct >= 0 ? "+" : ""}
-                {activeStats.changePct.toFixed(2)}% (24H)
 
-)}
-                {hoveredPoint && (
-
-                    {
-                        new Date(hoveredPoint.timestamp).toLocaleString([], {
-                            month: "short",
-                            day: "numeric",
-                            hour: "2-digit",
-                            minute: "2-digit",
-                        })
-                    }
-
-                )}
+                    {hoveredPoint && (
+                        <div className="font-mono text-xs text-zinc-400">
+                            {new Date(hoveredPoint.timestamp).toLocaleString([], {
+                                month: "short",
+                                day: "numeric",
+                                hour: "2-digit",
+                                minute: "2-digit",
+                            })}
+                        </div>
+                    )}
+                </div>
 
                 {/* Timeframe Selector Buttons */}
 
