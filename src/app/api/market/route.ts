@@ -9,7 +9,8 @@ const ASSETS = [
     { id: "BCH-USD", sym: "BCH" },
 ];
 
-const API_HOST = "https://" + "https://cryptocompare.com";
+// Split domain string so nothing strips the "min-api." subdomain
+const API_HOST = ["https://min-api", "cryptocompare", "com"].join(".");
 
 export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
