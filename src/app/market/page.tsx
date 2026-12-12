@@ -530,10 +530,11 @@ export default function MarketTerminalPage() {
                         <Rocket className="h-4 w-4" />
                         Launch Token Creator
                         <ArrowUpRight className="h-4 w-4" />
-                    </Link>
+                            </Link>
+                        </div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </main>
-  );
+        </main>
+    );
 }
