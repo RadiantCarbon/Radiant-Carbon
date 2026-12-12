@@ -213,8 +213,9 @@ export default function MarketTerminalPage() {
         : (activeStats?.changePct ?? 0) >= 0;
 
     return (
-        <main className="min-h-screen bg-[#05030a] text-zinc-100 pb-20">
-            <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 space-y-12">
+            {/* Radiant Carbon Signature Glowing Frame */}
+            <section className="relative overflow-hidden rounded-3xl border border-purple-800/40 bg-gradient-to-b from-[#110a24]/90 via-[#090612]/95 to-[#05030a] p-6 sm:p-10 shadow-[0_0_60px_rgba(126,34,206,0.18)]">
                 {/* Top Terminal Banner */}
                 <div className="mb-8 flex flex-col justify-between gap-4 border-b border-purple-950/50 pb-6 sm:flex-row sm:items-center">
                     <div>
@@ -538,8 +539,7 @@ export default function MarketTerminalPage() {
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </main>
+            </section>
+        </div>
     );
 }

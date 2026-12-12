@@ -337,12 +337,10 @@ function TokenAdminContent() {
         publicKey && tokenData?.freezeAuthority === publicKey.toBase58();
 
     return (
-        <div className= "min-h-screen bg-[#050507] text-zinc-100 selection:bg-purple-600 selection:text-white" >
-        {/* Subtle Top Purple Glow */ }
-        < div className = "pointer-events-none fixed inset-x-0 top-0 h-72 bg-gradient-to-b from-purple-900/20 via-purple-950/5 to-transparent" />
+        <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 space-y-12">
+            <section className="relative overflow-hidden rounded-3xl border border-purple-800/40 bg-gradient-to-b from-[#110a24]/90 via-[#090612]/95 to-[#05030a] p-8 sm:p-14 shadow-[0_0_60px_rgba(126,34,206,0.18)]">
+                {/* HEADER */}
 
-            <div className="relative mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8" >
-            {/* HEADER */ }
                 < header className = "mb-8 flex flex-col justify-between gap-4 border-b border-purple-900/40 pb-6 sm:flex-row sm:items-center" >
                     <div>
                     <div className="flex items-center gap-2.5" >
