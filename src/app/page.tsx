@@ -144,12 +144,12 @@ export default function HomePage() {
           {[
             {
               title: 'BASE TOKEN CREATION',
-              price: `${ SOL_PRICING.CREATE_TOKEN } SOL`,
+              price: `${SOL_PRICING.CREATE_TOKEN} SOL`,
               detail: 'SPL Mint + IPFS Logo/JSON + Initial Supply Delivery',
             },
             {
               title: 'REVOKE FREEZE / MINT',
-              price: `${ SOL_PRICING.REVOKE_FREEZE } SOL`,
+              price: `${SOL_PRICING.REVOKE_FREEZE} SOL`,
               detail: 'Available at token creation or anytime in Token Center',
             },
             {
