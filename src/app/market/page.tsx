@@ -289,69 +289,76 @@ export default function MarketTerminalPage() {
                 </div>
 
                 {/* Main Stock-Style Interactive Chart & Market Depth Panel */}
-                {/* Left 2 Columns: Primary Price Chart */}
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+                    {/* Left 2 Columns: Primary Price Chart */}
+                    <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6 backdrop-blur-md lg:col-span-2">
+                        {/* Chart Header & Timeframe Switcher */}
+                        <div className="mb-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
+                            <div>
+                                <div className="flex items-center gap-2">
+                                    <h2 className="text-lg font-bold text-white">
+                                        {selectedAsset.name}
+                                    </h2>
+                                    <span className="rounded border border-zinc-700 bg-zinc-800 px-2 py-0.5 font-mono text-xs text-zinc-300">
+                                        {selectedAsset.pair}
+                                    </span>
+                                </div>
 
+                                <div className="mt-2 flex items-baseline gap-3">
+                                    <div className="font-mono text-3xl font-bold text-white sm:text-4xl">
+                                        {formatPrice(displayPrice)}
+                                    </div>
 
+                                    {activeStats && !hoveredPoint && (
+                                        <div
+                                            className={
+                                                activeStats.changePct >= 0
+                                                    ? "flex items-center gap-1 font-mono text-sm font-semibold text-emerald-400"
+                                                    : "flex items-center gap-1 font-mono text-sm font-semibold text-rose-400"
+                                            }
+                                        >
+                                            {activeStats.changePct >= 0 ? (
+                                                <TrendingUp className="h-4 w-4" />
+                                            ) : (
+                                                <TrendingDown className="h-4 w-4" />
+                                            )}
+                                            {activeStats.changePct >= 0 ? "+" : ""}
+                                            {activeStats.changePct.toFixed(2)}% (24H)
+                                        </div>
+                                    )}
 
+                                    {hoveredPoint && (
+                                        <div className="font-mono text-xs text-zinc-400">
+                                            {new Date(hoveredPoint.timestamp).toLocaleString([], {
+                                                month: "short",
+                                                day: "numeric",
+                                                hour: "2-digit",
+                                                minute: "2-digit",
+                                            })}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
 
-                {selectedAsset.name}
-
-                {selectedAsset.pair}
-
-                <div className="mt-2 flex items-baseline gap-3">
-                    <div className="font-mono text-3xl font-bold text-white sm:text-4xl">
-                        {formatPrice(displayPrice)}
-                    </div>
-
-                    {activeStats && !hoveredPoint && (
-                        <div
-                            className={
-                                activeStats.changePct >= 0
-                                    ? "flex items-center gap-1 font-mono text-sm font-semibold text-emerald-400"
-                                    : "flex items-center gap-1 font-mono text-sm font-semibold text-rose-400"
-                            }
-                        >
-                            {activeStats.changePct >= 0 ? (
-                                <TrendingUp className="h-4 w-4" />
-                            ) : (
-                                <TrendingDown className="h-4 w-4" />
-                            )}
-                            {activeStats.changePct >= 0 ? "+" : ""}
-                            {activeStats.changePct.toFixed(2)}% (24H)
+                            {/* Timeframe Selector Buttons */}
+                            <div className="flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-950 p-1">
+                                {(["1H", "24H", "7D", "30D"] as Timeframe[]).map((tf) => (
+                                    <button
+                                        key={tf}
+                                        onClick={() => setTimeframe(tf)}
+                                        className={
+                                            timeframe === tf
+                                                ? "rounded-md bg-zinc-800 px-3 py-1 font-mono text-xs font-semibold text-emerald-400 transition"
+                                                : "rounded-md px-3 py-1 font-mono text-xs font-semibold text-zinc-400 transition hover:text-zinc-200"
+                                        }
+                                    >
+                                        {tf}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
-                    )}
 
-                    {hoveredPoint && (
-                        <div className="font-mono text-xs text-zinc-400">
-                            {new Date(hoveredPoint.timestamp).toLocaleString([], {
-                                month: "short",
-                                day: "numeric",
-                                hour: "2-digit",
-                                minute: "2-digit",
-                            })}
-                        </div>
-                    )}
-                </div>
-
-                {/* Timeframe Selector Buttons */}
-                <div className="flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-950 p-1">
-                    {(["1H", "24H", "7D", "30D"] as Timeframe[]).map((tf) => (
-                        <button
-                            key={tf}
-                            onClick={() => setTimeframe(tf)}
-                            className={
-                                timeframe === tf
-                                    ? "rounded-md bg-zinc-800 px-3 py-1 font-mono text-xs font-semibold text-emerald-400 transition"
-                                    : "rounded-md px-3 py-1 font-mono text-xs font-semibold text-zinc-400 transition hover:text-zinc-200"
-                            }
-                        >
-                            {tf}
-                        </button>
-                    ))}
-                </div>
-
-
-                {/* Interactive SVG Area Chart */}
+                        {/* Interactive SVG Area Chart */}
                 <div className="relative mt-6 h-[320px] w-full select-none">
                     {loadingChart || !chartGeometry ? (
                         <div className="flex h-full items-center justify-center font-mono text-xs uppercase tracking-wider text-zinc-500">
