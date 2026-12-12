@@ -5,16 +5,31 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { WalletMultiButton } from "@solana/wallet-adapter-react-ui";
 import { Terminal, Activity, Rocket, ShieldCheck } from "lucide-react";
+import { useNetwork } from "@/components/WalletContextProvider";
 
 const NAV_ITEMS = [
     { name: "Home", href: "/", icon: Terminal },
     { name: "Market", href: "/market", icon: Activity },
     { name: "Token Creator", href: "/create", icon: Rocket },
-    { name: "Token Center", href: "/manage", icon: ShieldCheck },
+    { name: "Token Center", href: "/admin", icon: ShieldCheck },
 ];
 
 export function Navbar() {
     const pathname = usePathname();
+    const { network, toggleNetwork } = useNetwork();
+    const isMainnet = network === "mainnet-beta";
+
+    const switchBtnClass = isMainnet
+        ? "flex items-center gap-2 rounded-full border border-purple-500/40 bg-purple-500/15 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-purple-300 transition-all hover:border-purple-400/60 hover:bg-purple-500/25"
+        : "flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/15 px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-300 transition-all hover:border-amber-400/60 hover:bg-amber-500/25";
+
+    const trackClass = isMainnet
+        ? "relative inline-flex h-4 w-7 items-center rounded-full bg-purple-600/80 transition-colors"
+        : "relative inline-flex h-4 w-7 items-center rounded-full bg-amber-500/80 transition-colors";
+
+    const thumbClass = isMainnet
+        ? "inline-block h-3 w-3 translate-x-3.5 transform rounded-full bg-white transition-transform"
+        : "inline-block h-3 w-3 translate-x-0.5 transform rounded-full bg-zinc-950 transition-transform";
 
     return (
         <header className="sticky top-0 z-50 border-b border-purple-950/50 bg-[#05030a]/90 backdrop-blur-md">
@@ -56,13 +71,21 @@ export function Navbar() {
                     })}
                 </nav>
 
-                {/* Right Action: Network Pill + Purple Wallet Button */}
-                <div className="flex items-center gap-3">
-                    <span className="hidden lg:inline-flex items-center gap-1.5 rounded-full border border-purple-500/30 bg-purple-500/10 px-2.5 py-1 font-mono text-[11px] font-medium text-purple-300">
-                        <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-purple-400" />
-                        SOLANA
-                    </span>
-                    <WalletMultiButton className="!h-9 !rounded-lg !border !border-purple-500/40 !bg-purple-600 !px-4 !font-mono !text-xs !font-bold !uppercase !tracking-wider !text-white !transition-all hover:!bg-purple-500" />
+                {/* Right Action: Interactive Mainnet/Devnet Switch + Wallet Button */}
+                <div className="flex items-center gap-2.5 sm:gap-3">
+                    <button
+                        type="button"
+                        onClick={toggleNetwork}
+                        title="Switch between Solana Mainnet and Devnet"
+                        className={switchBtnClass}
+                    >
+                        <span className={trackClass}>
+                            <span className={thumbClass} />
+                        </span>
+                        <span>{isMainnet ? "MAINNET" : "DEVNET"}</span>
+                    </button>
+
+                    <WalletMultiButton className="!h-9 !rounded-lg !border !border-purple-500/40 !bg-purple-600 !px-3.5 sm:!px-4 !font-mono !text-xs !font-bold !uppercase !tracking-wider !text-white !transition-all hover:!bg-purple-500" />
                 </div>
             </div>
 
