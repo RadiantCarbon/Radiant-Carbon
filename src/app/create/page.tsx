@@ -382,9 +382,9 @@ Base Token Creation
         <div className="flex items-center justify-between text-xs text-zinc-400" >
             <span>Revoke Freeze Authority </span>
                 < span className = "font-mono text-purple-400" >
-                    + { SOL_PRICING.REVOKE_FREEZE } SOL
-                        </span>
-                        </div>
+        + { SOL_PRICING.REVOKE_FREEZE } SOL
+            </span>
+            </div>
 )
 }
 {
@@ -408,16 +408,24 @@ Base Token Creation
 )
 }
 
-
-TOTAL FEE
-{ totalCostSol } SOL
-• ~0.015 SOL standard Solana network rent
-Automatically routes to your Token Center dashboard upon confirmation.
-
-
-
-
-
-
-);
+<div className="mt-4 border-t border-purple-900/40 pt-4" >
+    <div className="flex items-center justify-between" >
+        <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400" >
+            TOTAL FEE
+                </span>
+                < span className = "text-xl font-bold text-white" >
+                { totalCostSol } SOL
+                    </span>
+                    </div>
+                    < p className = "mt-1 text-xs text-zinc-500" >
+              • ~0.015 SOL standard Solana network rent
+    </p>
+    < p className = "mt-2 text-xs text-purple-400" >
+        Automatically routes to your Token Center dashboard upon confirmation.
+            </p>
+            </div>
+            </div>
+            </div>
+            </div>
+  );
 }

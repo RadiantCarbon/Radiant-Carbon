@@ -141,27 +141,28 @@ export default function HomePage() {
           // TRANSPARENT ON-CHAIN FEE SCHEDULE
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 font-mono text-xs">
-          {[
-             {
+             {[
+            {
               title: 'BASE TOKEN CREATION',
               price: SOL_PRICING.CREATE_TOKEN + ' SOL',
               detail: 'SPL Mint + IPFS Logo/JSON + Initial Supply Delivery',
             },
             {
-              title: 'REVOKE FREEZE / MINT',
+              title: 'REVOKE FREEZE',
               price: SOL_PRICING.REVOKE_FREEZE + ' SOL',
-              detail: 'Available at token creation or anytime in Token Center',
+              detail: 'Required before launching Raydium liquidity pools',
             },
             {
-              title: 'REVOKE UPDATE AUTH',
+              title: 'REVOKE MINT',
+              price: SOL_PRICING.REVOKE_MINT + ' SOL',
+              detail: 'Hard-caps supply forever & disables future minting',
+            },
+            {
+              title: 'REVOKE UPDATE',
               price: SOL_PRICING.REVOKE_UPDATE + ' SOL',
-              detail: 'Permanently locks token name, ticker, logo & links',
+              detail: 'Makes token name, ticker & artwork permanently immutable',
             },
-            {
-              title: 'MINT EXTRA SUPPLY',
-              price: SOL_PRICING.MINT_MORE_SUPPLY + ' SOL',
-              detail: 'Exclusive to Token Center (if Mint Authority is active)',
-            },
+          ].map((item) => (
           ].map((item) => (
             <div
               key={item.title}
