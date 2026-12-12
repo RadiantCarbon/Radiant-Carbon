@@ -83,61 +83,60 @@ export default function HomePage() {
       </section>
 
       {/* Platform Capabilities Grid */}
-    <section className="space-y-6">
-        <div className="flex items-center justify-between">
-            <h2 className="font-mono text-xl font-bold text-white">
-                <span className="inline-flex items-center gap-2 font-mono text-xl text-white">
+    <section className="rounded-3xl border border-purple-900/40 bg-[#090612]/90 p-8" >
+        <div className="flex flex-wrap items-center justify-between gap-4" >
+            <h2 className="font-mono text-xl font-bold text-white" >
+                <span className="inline-flex items-center gap-2 font-mono text-xl text-white" >
                     <span className="text-xl leading-none text-purple-400" >•</span>
-                        <span> PLATFORM ARCHITECTURE & amp; FEATURES </span>
+                        < span > PLATFORM ARCHITECTURE & amp; FEATURES </span>
                             </span>
                             </h2>
 
+                            < span className = "font-mono text-xs text-purple-400" > NON - CUSTODIAL • SINGLE - TX </span>
+                                </div>
 
-          <span className="font-mono text-xs text-purple-400">NON-CUSTODIAL • SINGLE-TX</span>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-3">
-          <div className="rounded-2xl border border-purple-900/40 bg-[#0b0714]/90 p-6 transition hover:border-purple-600/50">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400">
-              <Cpu className="h-5 w-5" />
-            </div>
-            <h3 className="mt-4 font-mono text-base font-bold text-white">
-              Atomic SPL Token Forge
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-              Every token is minted using the official Solana SPL Token Program & Metaplex
-              Metadata standard—compatible out-of-the-box with Raydium, Jupiter, DexScreener, and
+                                < div className = "mt-6 grid gap-6 md:grid-cols-3" >
+                                    <div className="rounded-2xl border border-purple-900/30 bg-[#05030a] p-6 transition hover:border-purple-600/50" >
+                                        <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400" >
+                                            <Cpu className="h-5 w-5" />
+                                                </div>
+                                                < h3 className = "mt-4 font-mono text-base font-bold text-white" >
+                                                    Atomic SPL Token Forge
+                                                        </h3>
+                                                        < p className = "mt-2 text-sm leading-relaxed text-zinc-400" >
+                                                            Every token is minted using the official Solana SPL Token Program & amp; Metaplex
+              Metadata standard—compatible out - of - the - box with Raydium, Jupiter, DexScreener, and
               Phantom.
             </p>
-          </div>
+        </div>
 
-          <div className="rounded-2xl border border-purple-900/40 bg-[#0b0714]/90 p-6 transition hover:border-purple-600/50">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400">
-              <Lock className="h-5 w-5" />
-            </div>
-            <h3 className="mt-4 font-mono text-base font-bold text-white">
-              3-Tier Authority Shield
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-              Revoke Freeze Authority for DEX liquidity pools, revoke Mint Authority to guarantee a
+        < div className = "rounded-2xl border border-purple-900/30 bg-[#05030a] p-6 transition hover:border-purple-600/50" >
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400" >
+                <Lock className="h-5 w-5" />
+                    </div>
+                    < h3 className = "mt-4 font-mono text-base font-bold text-white" >
+                        3 - Tier Authority Shield
+                            </h3>
+                            < p className = "mt-2 text-sm leading-relaxed text-zinc-400" >
+                                Revoke Freeze Authority for DEX liquidity pools, revoke Mint Authority to guarantee a
               fixed cap, or lock Update Authority to make metadata permanently immutable.
             </p>
-          </div>
-
-          <div className="rounded-2xl border border-purple-900/40 bg-[#0b0714]/90 p-6 transition hover:border-purple-600/50">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400">
-              <Layers className="h-5 w-5" />
-            </div>
-            <h3 className="mt-4 font-mono text-base font-bold text-white">
-              Live Token Center Console
-            </h3>
-            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-              Load any SPL mint address into the Token Center to inspect your live Trust Score,
-              mint extra supply, update token artwork/socials, or lock remaining permissions.
-            </p>
-          </div>
         </div>
-      </section>
+
+        < div className = "rounded-2xl border border-purple-900/30 bg-[#05030a] p-6 transition hover:border-purple-600/50" >
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400" >
+                <Layers className="h-5 w-5" />
+                    </div>
+                    < h3 className = "mt-4 font-mono text-base font-bold text-white" >
+                        Live Token Center Console
+                            </h3>
+                            < p className = "mt-2 text-sm leading-relaxed text-zinc-400" >
+                                Load any SPL mint address into the Token Center to inspect your live Trust Score,
+                                    mint extra supply, update token artwork / socials, or lock remaining permissions.
+            </p>
+                                        </div>
+                                        </div>
+                                        </section>
 
       {/* Transparent Pricing Table */}
       <section className="rounded-3xl border border-purple-900/40 bg-[#090612]/90 p-8">
