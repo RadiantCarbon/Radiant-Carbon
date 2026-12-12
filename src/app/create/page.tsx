@@ -265,155 +265,212 @@ className = "hidden"
         <Globe className="h-4 w-4" />
               02 // SOCIAL EXTENSIONS (OPTIONAL)
             </h2>
-    < input
-type = "url"
+            < div className = "grid gap-4 sm:grid-cols-3" >
+                <input
+                type="url"
 placeholder = "Website (https://...)"
 value = { website }
 onChange = {(e) => setWebsite(e.target.value)}
 className = "rounded-xl border border-purple-900/50 bg-[#05030a] px-3.5 py-2.5 text-xs text-white focus:border-purple-500 focus:outline-none"
     />
     <input
-type="url"
+                type="url"
 placeholder = "X / Twitter URL"
 value = { twitter }
 onChange = {(e) => setTwitter(e.target.value)}
 className = "rounded-xl border border-purple-900/50 bg-[#05030a] px-3.5 py-2.5 text-xs text-white focus:border-purple-500 focus:outline-none"
     />
     <input
-type="url"
+                type="url"
 placeholder = "Telegram URL"
 value = { telegram }
 onChange = {(e) => setTelegram(e.target.value)}
 className = "rounded-xl border border-purple-900/50 bg-[#05030a] px-3.5 py-2.5 text-xs text-white focus:border-purple-500 focus:outline-none"
     />
+    </div>
+    </div>
 
 {/* Section 3: Authority Locks */ }
+<div className="rounded-2xl border border-purple-900/40 bg-[#0b0714]/90 p-6 space-y-4" >
+    <div className="flex flex-wrap items-center justify-between gap-2" >
+        <h2 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-purple-400" >
+            <Lock className="h-4 w-4" />
+                03 // ON-CHAIN AUTHORITY LOCKS (+0.1 SOL EACH)
+                </h2>
+                < span className = "font-mono text-[10px] text-zinc-500" >
+                    ALSO AVAILABLE IN TOKEN CENTER
+                        </span>
+                        </div>
 
+                        < div className = "grid gap-3 sm:grid-cols-3" >
+                            {
+                                authorityOptions.map((opt) => {
+                                    const buttonClasses = opt.checked
+                                        ? 'flex flex-col justify-between rounded-xl border border-purple-500 bg-purple-600/15 p-4 text-left transition shadow-[0_0_20px_rgba(168,85,247,0.2)]'
+                                        : 'flex flex-col justify-between rounded-xl border border-purple-950/60 bg-[#05030a] p-4 text-left transition hover:border-purple-800';
 
-
-
-03 // ON-CHAIN AUTHORITY LOCKS (+0.1 SOL EACH)
-
-
-ALSO AVAILABLE IN TOKEN CENTER
-
-{
-    authorityOptions.map((opt) => {
-        const buttonClasses = opt.checked
-            ? 'flex flex-col justify-between rounded-xl border border-purple-500 bg-purple-600/15 p-4 text-left transition shadow-[0_0_20px_rgba(168,85,247,0.2)]'
-            : 'flex flex-col justify-between rounded-xl border border-purple-950/60 bg-[#05030a] p-4 text-left transition hover:border-purple-800';
-        return (
-
-
-
-            { opt.title }
-
-            + { opt.price } SOL
-
-        { opt.desc }
-        {
-            opt.checked ? (
-● LOCK ENABLED
-) : (
-○ RETAIN AUTHORITY
-)
-}
-
-
-);
-})}
+                                    return (
+                                        <button
+                    type= "button"
+                                    key = { opt.id }
+                                    onClick = { opt.toggle }
+                                    className = { buttonClasses }
+                                        >
+                                        <div className="flex w-full items-center justify-between" >
+                                            <span className="font-semibold text-white" > { opt.title } </span>
+                                                < span className = "text-xs font-medium text-purple-400" >
+                                                    +{ opt.price } SOL
+                                                        </span>
+                                                        </div>
+                                                        < p className = "mt-2 text-xs text-zinc-400" > { opt.desc } </p>
+                                                            < div className = "mt-4 text-xs font-semibold" >
+                                                                {
+                                                                    opt.checked ? (
+                                                                        <span className= "text-emerald-400" >● LOCK ENABLED</ span >
+                      ) : (
+                                                                            <span className="text-zinc-500" >○ RETAIN AUTHORITY </span>
+                                                                        )}
+</div>
+    </button>
+                );
+              })}
+</div>
+    </div>
 
 {
     error && (
-
+        <div className="rounded-xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-sm text-red-300" >
         { error }
-
-    )
+            </div>
+          )
 }
+
 {
     statusStep && (
-
-
-        { statusStep }
-
-    )
+        <div className="flex items-center gap-3 rounded-xl border border-purple-500/40 bg-purple-950/30 px-4 py-3 font-mono text-xs text-purple-200" >
+            <Loader2 className="h-4 w-4 animate-spin text-purple-400" />
+                <span>{ statusStep } </span>
+                </div>
+          )
 }
+
+<button
+            type="submit"
+disabled = { isDeploying }
+className = "flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 px-6 py-4 font-mono text-sm font-bold text-white shadow-lg shadow-purple-900/40 transition hover:from-purple-500 hover:to-indigo-500 disabled:cursor-not-allowed disabled:opacity-50"
+    >
 {
-    isDeploying ? (
-        <>
-
+    isDeploying?(
+              <>
+    <Loader2 className="h-5 w-5 animate-spin" />
         FORGING TOKEN ON SOLANA...
-    </>
-) : (
-        <>
-
-        DEPLOY TOKEN({ totalCostSol } SOL)
-            </>
-)
-}
+</>
+            ) : (
+    <>
+    <Rocket className= "h-5 w-5" />
+    DEPLOY TOKEN({ totalCostSol } SOL)
+        </>
+            )}
+</button>
+    </form>
 
 {/* Right Column: Live Preview & Receipt */ }
+<div className="space-y-6" >
+    <div className="sticky top-6 rounded-2xl border border-purple-900/40 bg-[#0b0714]/90 p-6" >
+        <h3 className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-widest text-purple-400" >
+            <Sparkles className="h-4 w-4" />
+                LIVE ON - CHAIN PREVIEW
+                    </h3>
 
+                    < div className = "mt-5 flex items-center gap-4 rounded-xl border border-purple-950/60 bg-[#05030a] p-4" >
+                    {
+                        logoPreview?(
+                <img
+                  src = { logoPreview }
+                  alt = "Token Logo Preview"
+                  className = "h-16 w-16 rounded-full object-cover border border-purple-500/40"
+                                />
+              ): (
+                                <div className = "flex h-16 w-16 items-center justify-center rounded-full border border-dashed border-purple-800 bg-purple-950/20 text-xs font-semibold text-zinc-500">
+                  LOGO
+                </div>
+              )}
 
-
-
-LIVE ON - CHAIN PREVIEW
-{
-    logoPreview ? (
-
-    ): (
-            LOGO
-        )}
-{ name || 'Token Name' }
-
-
-${ symbol || 'TICKER' }
-
-
-Supply: { Number(supply || 0).toLocaleString() }
-
+<div className="min-w-0 flex-1" >
+    <div className="truncate font-bold text-white" >
+    { name || 'Token Name'}
+</div>
+    < div className = "font-mono text-xs text-purple-400" >
+        ${ symbol || 'TICKER' }
+</div>
+    < div className = "mt-1 font-mono text-[11px] text-zinc-500" >
+        Supply: { Number(supply || 0).toLocaleString() }
+</div>
+    </div>
+    </div>
 
 {/* Fee Breakdown */ }
+<div className="mt-6 space-y-2.5 border-t border-purple-900/40 pt-4" >
+    <div className="flex items-center justify-between text-xs text-zinc-400" >
+        <span>Base Token Creation </span>
+            < span className = "font-mono text-white" >
+            { SOL_PRICING.CREATE_TOKEN } SOL
+                </span>
+                </div>
 
-
-Base Token Creation
-{ SOL_PRICING.CREATE_TOKEN } SOL
 {
     revokeFreeze && (
-
-        Revoke Freeze Authority
-
-            + { SOL_PRICING.REVOKE_FREEZE } SOL
-
-
-)
+        <div className="flex items-center justify-between text-xs text-zinc-400" >
+            <span>Revoke Freeze Authority </span>
+                < span className = "font-mono text-purple-400" >
+                    +{ SOL_PRICING.REVOKE_FREEZE } SOL
+                        </span>
+                        </div>
+              )
 }
+
 {
     revokeMint && (
-
-        Revoke Mint Authority
-
-            + { SOL_PRICING.REVOKE_MINT } SOL
-
-
-)
+        <div className="flex items-center justify-between text-xs text-zinc-400" >
+            <span>Revoke Mint Authority </span>
+                < span className = "font-mono text-purple-400" >
+                    +{ SOL_PRICING.REVOKE_MINT } SOL
+                        </span>
+                        </div>
+              )
 }
+
 {
     revokeUpdate && (
-
-        Revoke Update Authority
-
-            + { SOL_PRICING.REVOKE_UPDATE } SOL
-
-
-)
+        <div className="flex items-center justify-between text-xs text-zinc-400" >
+            <span>Revoke Update Authority </span>
+                < span className = "font-mono text-purple-400" >
+                    +{ SOL_PRICING.REVOKE_UPDATE } SOL
+                        </span>
+                        </div>
+              )
 }
-TOTAL FEE
 
-
-{ totalCostSol } SOL
-
-• ~0.015 SOL standard Solana network rent
-Automatically routes to your Token Center dashboard upon confirmation.
-);
+<div className="mt-4 border-t border-purple-900/40 pt-4" >
+    <div className="flex items-center justify-between" >
+        <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400" >
+            TOTAL FEE
+                </span>
+                < span className = "text-xl font-bold text-white" >
+                { totalCostSol } SOL
+                    </span>
+                    </div>
+                    < p className = "mt-1 text-xs text-zinc-500" >
+                  • ~0.015 SOL standard Solana network rent
+    </p>
+    < p className = "mt-2 text-xs text-purple-400" >
+        Automatically routes to your Token Center dashboard upon confirmation.
+                </p>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+            </div>
+  );
 }
