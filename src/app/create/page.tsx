@@ -140,8 +140,10 @@ export default function CreateTokenPage() {
 
                                                     < div className = "grid gap-4 sm:grid-cols-2" >
                                                         <div>
-                                                        <label className="block font-mono text-xs text-zinc-400 mb-1.5" > TOKEN NAME * </label>
-                                                            < input
+                                                        <label className="block font-mono text-xs text-zinc-400 mb-1.5" >
+                                                            TOKEN NAME *
+                                                                </label>
+                                                                < input
     type = "text"
     placeholder = "e.g. Obsidian Protocol"
     maxLength = { 32}
@@ -171,10 +173,10 @@ required
 
     < div className = "grid gap-4 sm:grid-cols-2" >
         <div>
-    <label className="block font-mono text-xs text-zinc-400 mb-1.5" >
-        DECIMALS(STANDARD: 9) *
-        </label>
-        < input
+        <label className="block font-mono text-xs text-zinc-400 mb-1.5" >
+            DECIMALS(STANDARD: 9) *
+            </label>
+            < input
 type = "number"
 min = { 0}
 max = { 9}
@@ -206,7 +208,8 @@ required
         </label>
         < textarea
 rows = { 3}
-placeholder = "Project lore, utility, or community mission..."value = { description }
+placeholder = "Project lore, utility, or community mission..."
+value = { description }
 onChange = {(e) => setDescription(e.target.value)}
 className = "w-full rounded-xl border border-purple-900/50 bg-[#05030a] px-4 py-3 text-sm text-white focus:border-purple-500 focus:outline-none"
     />
@@ -221,10 +224,15 @@ className = "w-full rounded-xl border border-purple-900/50 bg-[#05030a] px-4 py-
                     <span className="font-mono text-xs text-zinc-300" >
                     { logoFile? logoFile.name : 'Click to upload square token logo (512x512px)'}
                         </span>
-                        < input type = "file" accept = "image/*" onChange = { handleFileChange } className = "hidden" />
-                            </label>
-                            </div>
-                            </div>
+                        < input
+type = "file"
+accept = "image/*"
+onChange = { handleFileChange }
+className = "hidden"
+    />
+    </label>
+    </div>
+    </div>
 
 {/* Section 2: Social Extensions */ }
 <div className="rounded-2xl border border-purple-900/40 bg-[#0b0714]/90 p-6 space-y-4" >
@@ -248,21 +256,23 @@ onChange = {(e) => setTwitter(e.target.value)}
 className = "rounded-xl border border-purple-900/50 bg-[#05030a] px-3.5 py-2.5 text-xs text-white focus:border-purple-500 focus:outline-none"
     />
     <input
-                type="url"
+type="url"
 placeholder = "Telegram URL"
 value = { telegram }
 onChange = {(e) => setTelegram(e.target.value)}
 className = "rounded-xl border border-purple-900/50 bg-[#05030a] px-3.5 py-2.5 text-xs text-white focus:border-purple-500 focus:outline-none"
     />
 
-{/* Section 3: Authority Locks (+0.1 SOL each) */ }
+{/* Section 3: Authority Locks */ }
 
 
 
 
 03 // ON-CHAIN AUTHORITY LOCKS (+0.1 SOL EACH)
 
+
 ALSO AVAILABLE IN TOKEN CENTER
+
 {
     [
         {
@@ -291,45 +301,37 @@ ALSO AVAILABLE IN TOKEN CENTER
         },
     ].map((opt) => (
         <button
-        type= "button"
-        key = { opt.id }
-        onClick = { opt.toggle }
-        className = {`flex flex-col justify-between rounded-xl border p-4 text-left transition ${opt.checked
-                ? "border-purple-500 bg-purple-600/15 shadow-[0_0_20px_rgba(168,85,247,0.2)]"
-                : "border-purple-950/60 bg-[#05030a] hover:border-purple-800"
-            }`}
-    >
-    <div className="flex w-full items-center justify-between" >
-        <span className="font-semibold text-white" > { opt.title } </span>
-            < span className = "text-xs font-medium text-purple-400" >
-                + { opt.price } SOL
-                    </span>
-                    </div>
+type= "button"
+key = { opt.id }
+onClick = { opt.toggle }
+className = { flex flex- col justify - between rounded - xl border p - 4 text - left transition ${ opt.checked ? 'border-purple-500 bg-purple-600/15 shadow-[0_0_20px_rgba(168,85,247,0.2)]' : 'border-purple-950/60 bg-[#05030a] hover:border-purple-800' }}
+>
 
-                    < p className = "mt-2 text-xs text-zinc-400" > { opt.desc } </p>
+    { opt.title }
 
-                        < div className = "mt-4 text-xs font-semibold" >
-                            {
-                                opt.checked ? (
-                                    <span className= "text-emerald-400" >● LOCK ENABLED</ span >
-            ) : (
-    <span className= "text-zinc-500" >○ RETAIN AUTHORITY </span>
-            )}
-</div>
-    </button>
+    + { opt.price } SOL
+
+{ opt.desc }
+{
+    opt.checked ? (
+● LOCK ENABLED
+) : (
+○ RETAIN AUTHORITY
+)
+}
+
+
 ))}
 
 {
     error && (
-        <div className="rounded-xl border border-red-500/40 bg-red-950/30 px-4 py-3 text-sm text-red-300" >
-        { error }
-            </div>
-)
-}
 
+        { error }
+
+    )
+}
 {
     statusStep && (
-
 
 
         { statusStep }
@@ -354,21 +356,15 @@ ALSO AVAILABLE IN TOKEN CENTER
 
 
 
-
 LIVE ON - CHAIN PREVIEW
 {
     logoPreview ? (
-        <img
-    src= { logoPreview }
-    alt = "Token Logo Preview"
-    className = "h-16 w-16 rounded-full object-cover border border-purple-500/40"
-        />
-) : (
-        <span className= "text-xs font-semibold text-zinc-500" > LOGO </span>
-)
-}
 
+    ): (
 
+            LOGO
+
+        )}
 { name || 'Token Name' }
 ${ symbol || 'TICKER' }
 Supply: { Number(supply || 0).toLocaleString() }
@@ -376,58 +372,45 @@ Supply: { Number(supply || 0).toLocaleString() }
 
 
 Base Token Creation
+
 { SOL_PRICING.CREATE_TOKEN } SOL
 
 {
     revokeFreeze && (
-        <div className="flex items-center justify-between text-xs text-zinc-400" >
-            <span>Revoke Freeze Authority </span>
-                < span className = "font-mono text-purple-400" >
-        + { SOL_PRICING.REVOKE_FREEZE } SOL
-            </span>
-            </div>
+
+        Revoke Freeze Authority
+
+            + { SOL_PRICING.REVOKE_FREEZE } SOL
+
+
 )
 }
 {
     revokeMint && (
-        <div className="flex items-center justify-between text-xs text-zinc-400" >
-            <span>Revoke Mint Authority </span>
-                < span className = "font-mono text-purple-400" >
-                    + { SOL_PRICING.REVOKE_MINT } SOL
-                        </span>
-                        </div>
+
+        Revoke Mint Authority
+
+            + { SOL_PRICING.REVOKE_MINT } SOL
+
+
 )
 }
 {
     revokeUpdate && (
-        <div className="flex items-center justify-between text-xs text-zinc-400" >
-            <span>Revoke Update Authority </span>
-                < span className = "font-mono text-purple-400" >
-                    + { SOL_PRICING.REVOKE_UPDATE } SOL
-                        </span>
-                        </div>
+
+        Revoke Update Authority
+
+            + { SOL_PRICING.REVOKE_UPDATE } SOL
+
+
 )
 }
+TOTAL FEE
 
-<div className="mt-4 border-t border-purple-900/40 pt-4" >
-    <div className="flex items-center justify-between" >
-        <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400" >
-            TOTAL FEE
-                </span>
-                < span className = "text-xl font-bold text-white" >
-                { totalCostSol } SOL
-                    </span>
-                    </div>
-                    < p className = "mt-1 text-xs text-zinc-500" >
-              • ~0.015 SOL standard Solana network rent
-    </p>
-    < p className = "mt-2 text-xs text-purple-400" >
-        Automatically routes to your Token Center dashboard upon confirmation.
-            </p>
-    </div>
-    </div>
-    </div>
-    </form>
-    </div>
-  );
+
+{ totalCostSol } SOL
+
+• ~0.015 SOL standard Solana network rent
+Automatically routes to your Token Center dashboard upon confirmation.
+);
 }
