@@ -172,6 +172,11 @@ export default function MarketTerminalPage() {
     const isPositiveTrend = chartGeometry
         ? chartGeometry.isPositive
         : (activeStats?.changePct ?? 0) >= 0;
+    const displayPrice = hoveredPoint ? hoveredPoint.close : activeStats?.price;
+    const isPositiveTrend = chartGeometry
+        ? chartGeometry.isPositive
+        : (activeStats?.changePct ?? 0) >= 0;
+    const isActiveUp = (activeStats?.changePct ?? 0) >= 0;
 
     return (
         <div className="mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 space-y-12">
