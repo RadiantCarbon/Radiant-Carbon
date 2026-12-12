@@ -862,11 +862,11 @@ className = "rounded-xl bg-purple-600 px-6 py-3 text-sm font-semibold text-white
                 to inspect security scores and manage controls.
               </p>
     </div>
-          )
-        )}
-</div>
-    </div>
-  );
+                        )
+                    )}
+            </section>
+        </div>
+    );
 }
 
 export default function AdminTokenPage() {
