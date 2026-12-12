@@ -334,20 +334,22 @@ export default function MarketTerminalPage() {
                 </div>
 
                 {/* Timeframe Selector Buttons */}
+                <div className="flex items-center gap-1 rounded-lg border border-zinc-800 bg-zinc-950 p-1">
+                    {(["1H", "24H", "7D", "30D"] as Timeframe[]).map((tf) => (
+                        <button
+                            key={tf}
+                            onClick={() => setTimeframe(tf)}
+                            className={
+                                timeframe === tf
+                                    ? "rounded-md bg-zinc-800 px-3 py-1 font-mono text-xs font-semibold text-emerald-400 transition"
+                                    : "rounded-md px-3 py-1 font-mono text-xs font-semibold text-zinc-400 transition hover:text-zinc-200"
+                            }
+                        >
+                            {tf}
+                        </button>
+                    ))}
+                </div>
 
-                {(["1H", "24H", "7D", "30D"] as Timeframe[]).map((tf) => (
-                    <button
-                        key={tf}
-                        onClick={() => setTimeframe(tf)}
-                        className={
-                            timeframe === tf
-                                ? "rounded-md bg-zinc-800 px-3 py-1 font-mono text-xs font-semibold text-emerald-400 transition"
-                                : "rounded-md px-3 py-1 font-mono text-xs font-semibold text-zinc-400 transition hover:text-zinc-200"
-                        }
-                    >
-                        {tf}
-
-))}
 
                         {/* Interactive SVG Area Chart */}
 
