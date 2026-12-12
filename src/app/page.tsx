@@ -86,7 +86,7 @@ export default function HomePage() {
       <section className="space-y-6">
         <div className="flex items-center justify-between">
         <h2 className="font-mono text-xl font-bold text-white" >
-            <span className="inline-flex items-center gap-2 font-mono text-base text-purple-400" >
+            <span className="inline-flex items-center gap-2 font-mono text-lg text-purple-400" >
                 <span className="text-xl leading-none" aria-hidden="true" >•</span>
               PLATFORM ARCHITECTURE &amp; FEATURES
         </span>
