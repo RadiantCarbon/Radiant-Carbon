@@ -423,10 +423,9 @@ Base Token Creation
     < p className = "mt-2 text-xs text-purple-400" >
         Automatically routes to your Token Center dashboard upon confirmation.
             </p>
-            </div>
-            </div>
     </div>
     </div>
+    </form>
     </div>
   );
 }

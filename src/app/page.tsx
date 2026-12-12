@@ -1,4 +1,4 @@
-```tsx
+` `tsx
 import Link from 'next/link';
 import {
   Rocket,
