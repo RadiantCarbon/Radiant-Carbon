@@ -351,13 +351,13 @@ export default function MarketTerminalPage() {
                 </div>
 
 
-                        {/* Interactive SVG Area Chart */}
-
-                        {loadingChart || !chartGeometry ? (
-
+                {/* Interactive SVG Area Chart */}
+                <div className="relative mt-6 h-[320px] w-full select-none">
+                    {loadingChart || !chartGeometry ? (
+                        <div className="flex h-full items-center justify-center font-mono text-xs uppercase tracking-wider text-zinc-500">
                             Loading {selectedAsset.pair} Market Data...
-
-                        ) : (
+                        </div>
+                    ) : (
                         <svg
                             viewBox={"0 0 " + chartGeometry.width + " " + chartGeometry.height}
                             className="h-full w-full overflow-visible"
@@ -375,18 +375,20 @@ export default function MarketTerminalPage() {
                                 setHoverIndex(idx);
                             }}
                         >
-
-
-                            <stop
-                                offset="0%"
-                                stopColor={isPositiveTrend ? "#10b981" : "#f43f5e"}
-                                stopOpacity="0.28"
-                            />
-                            <stop
-                                offset="100%"
-                                stopColor={isPositiveTrend ? "#10b981" : "#f43f5e"}
-                                stopOpacity="0.0"
-                            />
+                            <defs>
+                                <linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1">
+                                    <stop
+                                        offset="0%"
+                                        stopColor={isPositiveTrend ? "#10b981" : "#f43f5e"}
+                                        stopOpacity="0.28"
+                                    />
+                                    <stop
+                                        offset="100%"
+                                        stopColor={isPositiveTrend ? "#10b981" : "#f43f5e"}
+                                        stopOpacity="0.0"
+                                    />
+                                </linearGradient>
+                            </defs>
 
                             {[0.2, 0.5, 0.8].map((ratio) => (
                                 <line
@@ -400,6 +402,9 @@ export default function MarketTerminalPage() {
                                     strokeWidth="1"
                                 />
                             ))}
+
+                            <path d={chartGeometry.areaPath} fill="url(#chartGradient)" />
+
                             <path
                                 d={chartGeometry.linePath}
                                 fill="none"
@@ -408,81 +413,120 @@ export default function MarketTerminalPage() {
                                 strokeLinecap="round"
                                 strokeLinejoin="round"
                             />
+
                             {hoveredPoint && (
-
-
-                                <circle
-                                    cx={hoveredPoint.x}
-                                    cy={hoveredPoint.y}
-                                    r="5"
-                                    fill={isPositiveTrend ? "#10b981" : "#f43f5e"}
-                                    stroke="#09090b"
-                                    strokeWidth="2"
-                                />
-
+                                <g>
+                                    <line
+                                        x1={hoveredPoint.x}
+                                        y1={0}
+                                        x2={hoveredPoint.x}
+                                        y2={chartGeometry.height}
+                                        stroke="#52525b"
+                                        strokeDasharray="3 3"
+                                        strokeWidth="1"
+                                    />
+                                    <circle
+                                        cx={hoveredPoint.x}
+                                        cy={hoveredPoint.y}
+                                        r="5"
+                                        fill={isPositiveTrend ? "#10b981" : "#f43f5e"}
+                                        stroke="#09090b"
+                                        strokeWidth="2"
+                                    />
+                                </g>
                             )}
+                        </svg>
+                    )}
+                </div>
 
-)}
-                            {chartGeometry && (
-
-
-                                PERIOD LOW:{" "}
-
-                            {formatPrice(chartGeometry.minPrice)}
-
-
-
+                {/* Chart Range Footer */}
+                {chartGeometry && (
+                    <div className="mt-4 flex items-center justify-between border-t border-zinc-800/80 pt-3 font-mono text-xs text-zinc-400">
+                        <span>
+                            PERIOD LOW:{" "}
+                            <strong className="text-zinc-200">
+                                {formatPrice(chartGeometry.minPrice)}
+                            </strong>
+                        </span>
+                        <span>
                             PERIOD HIGH:{" "}
+                            <strong className="text-zinc-200">
+                                {formatPrice(chartGeometry.maxPrice)}
+                            </strong>
+                        </span>
+                    </div>
+                )}
+            </div>
 
-                            {formatPrice(chartGeometry.maxPrice)}
-
-
-
-)}
-                            {/* Right Column: Stock-Style Key Statistics & Token Launch CTA */}
-
-
-
-
+            {/* Right Column: Stock-Style Key Statistics & Token Launch CTA */}
+            <div className="flex flex-col justify-between gap-6">
+                {/* Key Telemetry Panel */}
+                <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 p-6">
+                    <div className="flex items-center gap-2 border-b border-zinc-800 pb-4">
+                        <BarChart3 className="h-4 w-4 text-emerald-400" />
+                        <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-300">
                             24H Market Telemetry ({selectedAsset.symbol})
-                            24H OPEN
+                        </h3>
+                    </div>
 
-                            {formatPrice(activeStats?.open24h)}
+                    <div className="mt-4 space-y-3.5 font-mono text-xs">
+                        <div className="flex items-center justify-between border-b border-zinc-800/60 pb-2.5">
+                            <span className="text-zinc-400">24H OPEN</span>
+                            <span className="font-semibold text-zinc-100">
+                                {formatPrice(activeStats?.open24h)}
+                            </span>
+                        </div>
+                        <div className="flex items-center justify-between border-b border-zinc-800/60 pb-2.5">
+                            <span className="text-zinc-400">24H HIGH</span>
+                            <span className="font-semibold text-emerald-400">
+                                {formatPrice(activeStats?.high24h)}
+                            </span>
+                        </div>
+                        <div className="flex items-center justify-between border-b border-zinc-800/60 pb-2.5">
+                            <span className="text-zinc-400">24H LOW</span>
+                            <span className="font-semibold text-rose-400">
+                                {formatPrice(activeStats?.low24h)}
+                            </span>
+                        </div>
+                        <div className="flex items-center justify-between">
+                            <span className="text-zinc-400">
+                                24H VOLUME ({selectedAsset.symbol})
+                            </span>
+                            <span className="font-semibold text-zinc-100">
+                                {activeStats
+                                    ? activeStats.volume24h.toLocaleString("en-US", {
+                                        maximumFractionDigits: 2,
+                                    })
+                                    : "---"}
+                            </span>
+                        </div>
+                    </div>
+                </div>
 
-
-
-                            24H HIGH
-
-                            {formatPrice(activeStats?.high24h)}
-
-
-
-                            24H LOW
-
-                            {formatPrice(activeStats?.low24h)}
-
-
-
-                            24H VOLUME ({selectedAsset.symbol})
-
-                            {activeStats
-                                ? activeStats.volume24h.toLocaleString("en-US", {
-                                    maximumFractionDigits: 2,
-                                })
-                                : "---"}
-
-
-
-                            {/* Integrated Ecosystem Call-To-Action Card */}
-
-
-
-                            Solana SPL Engine
-
-
-                            Ready to Launch Your Own SPL Token?
-                            Deploy a custom Solana token with instant IPFS metadata, authority
-                            locks, and full Command Center control in under 60 seconds.
-                            Launch Token Creator
-                            );
+                {/* Integrated Ecosystem Call-To-Action Card */}
+                <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-b from-emerald-500/10 to-zinc-900/80 p-6">
+                    <span className="inline-block rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-emerald-400">
+                        Solana SPL Engine
+                    </span>
+                    <h3 className="mt-3 text-lg font-bold text-white">
+                        Ready to Launch Your Own SPL Token?
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
+                        Deploy a custom Solana token with instant IPFS metadata, authority
+                        locks, and full Command Center control in under 60 seconds.
+                    </p>
+                    <Link
+                        href="/create"
+                        className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-4 py-3 text-xs font-bold uppercase tracking-wider text-zinc-950 transition hover:bg-emerald-400"
+                    >
+                        <Rocket className="h-4 w-4" />
+                        Launch Token Creator
+                        <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                </div>
+            </div>
+        </div>
+        </div>
+      </main>
+    );
 }
