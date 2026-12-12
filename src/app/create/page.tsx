@@ -171,8 +171,6 @@ required
 
     < div className = "grid gap-4 sm:grid-cols-2" >
         <div>
-        <label className="block font-mono text-xs text-zinc-400 mb-1.5" >
-    <div>
     <label className="block font-mono text-xs text-zinc-400 mb-1.5" >
         DECIMALS(STANDARD: 9) *
         </label>
