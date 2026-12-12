@@ -8,8 +8,8 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 const jetbrainsMono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono' });
 
 export const metadata: Metadata = {
-    title: 'Solana Token Forge & Command Center',
-    description: 'Deploy SPL tokens and manage on-chain authorities in seconds.',
+    title: 'Radiate Carbon // SPL Token Launchpad & Token Center',
+    description: 'Deploy SPL tokens and command on-chain authorities on Solana.',
 };
 
 export default function RootLayout({
@@ -20,15 +20,18 @@ export default function RootLayout({
     return (
         <html lang= "en" className = "dark" >
             <body
-        className={ `${inter.variable} ${jetbrainsMono.variable} min-h-screen bg-[#09090b] text-zinc-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200` }
+        className={ `${inter.variable} ${jetbrainsMono.variable} min-h-screen bg-[#05030a] text-zinc-100 antialiased selection:bg-purple-500/30 selection:text-purple-200` }
       >
         <WalletContextProvider>
-        <div className="relative flex min-h-screen flex-col bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(16,185,129,0.12),rgba(255,255,255,0))]" >
+        <div className="flex min-h-screen flex-col" >
             <Navbar />
             < main className = "flex-1" > { children } </main>
-                </div>
-                </WalletContextProvider>
-                </body>
-                </html>
+                < footer className = "border-t border-purple-950/50 bg-[#05030a]/90 py-6 text-center font-mono text-xs text-zinc-500" >
+                    Radiate Carbon // NON-CUSTODIAL SPL TOKEN PROTOCOL • BUILT ON SOLANA
+                    </footer>
+                    </div>
+                    </WalletContextProvider>
+                    </body>
+                    </html>
   );
 }

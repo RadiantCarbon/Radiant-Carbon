@@ -1,51 +1,181 @@
-'use client';
-
-import { useWallet } from '@solana/wallet-adapter-react';
+```tsx
+import Link from 'next/link';
+import {
+  Rocket,
+  ShieldCheck,
+  Lock,
+  Coins,
+  Sparkles,
+  ArrowRight,
+  Layers,
+  Cpu,
+  CheckCircle2,
+} from 'lucide-react';
 import { SOL_PRICING } from '@/config/pricing';
 
 export default function HomePage() {
-    const { publicKey } = useWallet();
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 space-y-16">
+      {/* Hero Banner */}
+      <section className="relative overflow-hidden rounded-3xl border border-purple-800/40 bg-gradient-to-b from-[#110a24]/90 via-[#090612]/95 to-[#05030a] p-8 sm:p-14 shadow-[0_0_60px_rgba(126,34,206,0.18)]">
+        <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/40 bg-purple-950/50 px-4 py-1.5 font-mono text-xs font-semibold text-purple-300">
+          <Sparkles className="h-3.5 w-3.5 text-purple-400" />
+          SOLANA SPL TOKEN LAUNCHPAD & AUTHORITY COMMAND OS
+        </div>
 
-    return (
-        <div className= "mx-auto max-w-5xl px-4 py-14" >
-        <div className="rounded-2xl border border-zinc-800 bg-zinc-900/50 p-8 backdrop-blur-sm" >
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-6" >
-                <div>
-                <h1 className="font-mono text-2xl font-bold text-zinc-100 sm:text-3xl" >
-                    DEPLOY SPL TOKEN
-                        </h1>
-                        < p className = "mt-1 text-sm text-zinc-400" >
-                            Launch your Solana token with instant authority controls.
+        <h1 className="mt-6 max-w-3xl font-mono text-3xl font-extrabold tracking-tight text-white sm:text-5xl leading-tight">
+          Forge, Lock & Command Your{' '}
+          <span className="bg-gradient-to-r from-purple-400 via-fuchsia-400 to-violet-300 bg-clip-text text-transparent">
+            Solana Coin
+          </span>{' '}
+          in One Click.
+        </h1>
+
+        <p className="mt-5 max-w-2xl text-base leading-relaxed text-zinc-400">
+          Deploy DEX-ready Solana SPL tokens with decentralized IPFS metadata, configure on-chain
+          security locks at launch, and manage supply or authorities anytime inside your dedicated
+          Token Center console.
+        </p>
+
+        <div className="mt-8 flex flex-wrap items-center gap-4">
+          <Link
+            href="/create"
+            className="inline-flex items-center gap-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-violet-600 px-7 py-4 font-mono text-sm font-bold text-white shadow-[0_0_30px_rgba(147,51,234,0.45)] transition hover:from-purple-500 hover:to-violet-500"
+          >
+            <Rocket className="h-4 w-4" />
+            LAUNCH TOKEN CREATOR
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+
+          <Link
+            href="/admin"
+            className="inline-flex items-center gap-2.5 rounded-xl border border-purple-700/50 bg-[#0d081a] px-7 py-4 font-mono text-sm font-bold text-purple-200 transition hover:border-purple-400 hover:bg-purple-950/40"
+          >
+            <ShieldCheck className="h-4 w-4 text-purple-400" />
+            OPEN TOKEN CENTER
+          </Link>
+        </div>
+
+        {/* Live Protocol Stats Strip */}
+        <div className="mt-12 grid grid-cols-2 gap-4 border-t border-purple-900/40 pt-8 sm:grid-cols-4 font-mono">
+          <div>
+            <p className="text-[11px] uppercase text-zinc-500">TOKEN DEPLOYMENT</p>
+            <p className="mt-1 text-xl font-extrabold text-purple-300">
+              {SOL_PRICING.CREATE_TOKEN} SOL
             </p>
-                                </div>
-                                < div className = "rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 font-mono text-xs text-emerald-400" >
-                                    BASE DEPLOY: { SOL_PRICING.CREATE_TOKEN } SOL
-                                        </div>
-                                        </div>
+          </div>
+          <div>
+            <p className="text-[11px] uppercase text-zinc-500">AUTHORITY LOCKS</p>
+            <p className="mt-1 text-xl font-extrabold text-white">
+              {SOL_PRICING.REVOKE_MINT} SOL <span className="text-xs font-normal text-zinc-500">/ea</span>
+            </p>
+          </div>
+          <div>
+            <p className="text-[11px] uppercase text-zinc-500">POST-LAUNCH MINT</p>
+            <p className="mt-1 text-xl font-extrabold text-white">
+              {SOL_PRICING.MINT_MORE_SUPPLY} SOL
+            </p>
+          </div>
+          <div>
+            <p className="text-[11px] uppercase text-zinc-500">METADATA STORAGE</p>
+            <p className="mt-1 text-xl font-extrabold text-fuchsia-400">100% IPFS</p>
+          </div>
+        </div>
+      </section>
 
-                                        < div className = "mt-6 grid gap-4 sm:grid-cols-3 font-mono text-xs" >
-                                            <div className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4" >
-                                                <span className="text-zinc-500" > REVOKE MINT </span>
-                                                    < p className = "mt-1 text-base font-bold text-zinc-100" > +{ SOL_PRICING.REVOKE_MINT } SOL </p>
-                                                        </div>
-                                                        < div className = "rounded-xl border border-zinc-800 bg-zinc-950/70 p-4" >
-                                                            <span className="text-zinc-500" > REVOKE FREEZE </span>
-                                                                < p className = "mt-1 text-base font-bold text-zinc-100" > +{ SOL_PRICING.REVOKE_FREEZE } SOL </p>
-                                                                    </div>
-                                                                    < div className = "rounded-xl border border-zinc-800 bg-zinc-950/70 p-4" >
-                                                                        <span className="text-zinc-500" > REVOKE UPDATE </span>
-                                                                            < p className = "mt-1 text-base font-bold text-zinc-100" > +{ SOL_PRICING.REVOKE_UPDATE } SOL </p>
-                                                                                </div>
-                                                                                </div>
+      {/* Platform Capabilities Grid */}
+      <section className="space-y-6">
+        <div className="flex items-center justify-between">
+          <h2 className="font-mono text-xl font-bold text-white">
+            // PLATFORM ARCHITECTURE & FEATURES
+          </h2>
+          <span className="font-mono text-xs text-purple-400">NON-CUSTODIAL • SINGLE-TX</span>
+        </div>
 
-                                                                                < div className = "mt-6 rounded-xl border border-zinc-800 bg-zinc-950 p-4 font-mono text-xs text-zinc-400" >
-                                                                                    {
-                                                                                        publicKey
-                                                                                        ? `CONNECTED OPERATOR: ${publicKey.toBase58()}`
-            : 'STATUS: AWAITING WALLET CONNECTION...'
-}
-</div>
-    </div>
+        <div className="grid gap-6 md:grid-cols-3">
+          <div className="rounded-2xl border border-purple-900/40 bg-[#0b0714]/90 p-6 transition hover:border-purple-600/50">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400">
+              <Cpu className="h-5 w-5" />
+            </div>
+            <h3 className="mt-4 font-mono text-base font-bold text-white">
+              Atomic SPL Token Forge
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+              Every token is minted using the official Solana SPL Token Program & Metaplex
+              Metadata standard—compatible out-of-the-box with Raydium, Jupiter, DexScreener, and
+              Phantom.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-purple-900/40 bg-[#0b0714]/90 p-6 transition hover:border-purple-600/50">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400">
+              <Lock className="h-5 w-5" />
+            </div>
+            <h3 className="mt-4 font-mono text-base font-bold text-white">
+              3-Tier Authority Shield
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+              Revoke Freeze Authority for DEX liquidity pools, revoke Mint Authority to guarantee a
+              fixed cap, or lock Update Authority to make metadata permanently immutable.
+            </p>
+          </div>
+
+          <div className="rounded-2xl border border-purple-900/40 bg-[#0b0714]/90 p-6 transition hover:border-purple-600/50">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400">
+              <Layers className="h-5 w-5" />
+            </div>
+            <h3 className="mt-4 font-mono text-base font-bold text-white">
+              Live Token Center Console
+            </h3>
+            <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+              Load any SPL mint address into the Token Center to inspect your live Trust Score,
+              mint extra supply, update token artwork/socials, or lock remaining permissions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Transparent Pricing Table */}
+      <section className="rounded-3xl border border-purple-900/40 bg-[#090612]/90 p-8">
+        <h2 className="font-mono text-lg font-bold text-white">
+          // TRANSPARENT ON-CHAIN FEE SCHEDULE
+        </h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 font-mono text-xs">
+          {[
+            {
+              title: 'BASE TOKEN CREATION',
+              price: `${ SOL_PRICING.CREATE_TOKEN } SOL`,
+              detail: 'SPL Mint + IPFS Logo/JSON + Initial Supply Delivery',
+            },
+            {
+              title: 'REVOKE FREEZE / MINT',
+              price: `${ SOL_PRICING.REVOKE_FREEZE } SOL`,
+              detail: 'Available at token creation or anytime in Token Center',
+            },
+            {
+              title: 'REVOKE UPDATE AUTH',
+              price: `${ SOL_PRICING.REVOKE_UPDATE } SOL`,
+              detail: 'Permanently locks token name, ticker, logo & links',
+            },
+            {
+              title: 'MINT EXTRA SUPPLY',
+              price: `${ SOL_PRICING.MINT_MORE_SUPPLY } SOL`,
+              detail: 'Exclusive to Token Center (if Mint Authority is active)',
+            },
+          ].map((item) => (
+            <div
+              key={item.title}
+              className="rounded-2xl border border-purple-900/30 bg-[#05030a] p-5 flex flex-col justify-between"
+            >
+              <div>
+                <span className="text-zinc-500">{item.title}</span>
+                <p className="mt-2 text-2xl font-extrabold text-purple-400">{item.price}</p>
+              </div>
+              <p className="mt-3 text-[11px] leading-relaxed text-zinc-400">{item.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }
