@@ -9,6 +9,8 @@ const ASSETS = [
     { id: "BCH-USD", sym: "BCH" },
 ];
 
+const API_HOST = "https://" + "https://cryptocompare.com";
+
 export async function GET(req: Request) {
     const { searchParams } = new URL(req.url);
     const asset = searchParams.get("asset") || "SOL-USD";
@@ -30,12 +32,10 @@ export async function GET(req: Request) {
     let candles: { timestamp: number; close: number }[] = [];
 
     try {
-        // 1. Primary Source: CryptoCompare Multi-Symbol Price Full (No API key, zero Vercel IP blocks)
+        // 1. Fetch live 24H prices & stats for all 6 coins
         const fsyms = ASSETS.map((a) => a.sym).join(",");
         const statsUrl =
-            "https://cryptocompare.com" +
-            fsyms +
-            "&tsyms=USD";
+            API_HOST + "/data/pricemultifull?fsyms=" + fsyms + "&tsyms=USD";
 
         const statsRes = await fetch(statsUrl, { cache: "no-store" });
         if (statsRes.ok) {
@@ -57,7 +57,7 @@ export async function GET(req: Request) {
             });
         }
 
-        // 2. Fetch Historical Candles for Selected Asset based on granularity
+        // 2. Fetch historical chart candles for the selected coin
         let histEndpoint = "histominute";
         let aggregate = 15;
         let limit = 96;
@@ -81,7 +81,8 @@ export async function GET(req: Request) {
         }
 
         const candleUrl =
-            "https://cryptocompare.com" +
+            API_HOST +
+            "/data/v2/" +
             histEndpoint +
             "?fsym=" +
             sym +
@@ -95,9 +96,10 @@ export async function GET(req: Request) {
             const candleJson = await candleRes.json();
             const list = candleJson?.Data?.Data;
             if (Array.isArray(list)) {
-                // Return newest-first so page.tsx .slice(0, limit).reverse() orders oldest -> newest
                 candles = list
-                    .filter((c: { close: number }) => typeof c.close === "number" && c.close > 0)
+                    .filter(
+                        (c: { close: number }) => typeof c.close === "number" && c.close > 0
+                    )
                     .reverse()
                     .map((c: { time: number; close: number }) => ({
                         timestamp: c.time * 1000,
