@@ -4,8 +4,8 @@
     "\\src",
     "\\src\\app",
     "\\src\\app\\admin",
+    "\\src\\app\\create",
     "\\src\\lib"
   ],
-  "SelectedNode": "\\src\\lib\\adminActions.ts",
   "PreviewInSolutionExplorer": false
 }

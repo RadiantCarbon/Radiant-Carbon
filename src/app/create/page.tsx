@@ -290,24 +290,34 @@ ALSO AVAILABLE IN TOKEN CENTER
         },
     ].map((opt) => (
         <button
-type= "button"
-key = { opt.id }
-onClick = { opt.toggle }
-className = { flex flex- col justify - between rounded - xl border p - 4 text - left transition ${ opt.checked ? 'border-purple-500 bg-purple-600/15 shadow-[0_0_20px_rgba(168,85,247,0.2)]' : 'border-purple-950/60 bg-[#05030a] hover:border-purple-800' }}
->
+        type= "button"
+        key = { opt.id }
+        onClick = { opt.toggle }
+        className = {`flex flex-col justify-between rounded-xl border p-4 text-left transition ${opt.checked
+                ? "border-purple-500 bg-purple-600/15 shadow-[0_0_20px_rgba(168,85,247,0.2)]"
+                : "border-purple-950/60 bg-[#05030a] hover:border-purple-800"
+            }`}
+      >
+    <div className="flex w-full items-center justify-between" >
+        <span className="font-semibold text-white" > { opt.title } </span>
+            < span className = "text-xs font-medium text-purple-400" >
+                + { opt.price } SOL
+                    </span>
+                    </div>
 
+                    < p className = "mt-2 text-xs text-zinc-400" > { opt.desc } </p>
 
-    { opt.title }
+                        < div className = "mt-4 text-xs font-semibold" >
+                            {
+                                opt.checked ? (
+                                    <span className= "text-emerald-400" >● LOCK ENABLED</ span >
+          ) : (
+    <span className= "text-zinc-500" >○ RETAIN AUTHORITY </span>
+          )}
+</div>
+    </button>
+    ))}
 
-    + { opt.price } SOL
-
-{ opt.desc }
-{
-    opt.checked ? (
-● LOCK ENABLED
-) : (
-○ RETAIN AUTHORITY
-)
 }
 
 
