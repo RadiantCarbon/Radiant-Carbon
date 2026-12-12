@@ -92,8 +92,6 @@ export default function HomePage() {
         </span>
         </h2>
 
-
-          </h2>
           <span className="font-mono text-xs text-purple-400">NON-CUSTODIAL • SINGLE-TX</span>
         </div>
 
