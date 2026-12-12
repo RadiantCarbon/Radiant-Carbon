@@ -324,12 +324,12 @@ export async function mintMoreSupplyOnChain(params: {
 export async function updateTokenMetadataOnChain(params: {
     connection: Connection;
     payer: PublicKey;
-    signTransaction: (tx: Transaction) => Promise;
+    signTransaction: (tx: Transaction) => Promise<Transaction>;
     mintAddress: string;
     name: string;
     symbol: string;
     uri: string;
-}): Promise {
+}): Promise<string> {
     const { connection, payer, signTransaction, mintAddress, name, symbol, uri } = params;
     const mintPubkey = new PublicKey(mintAddress);
     const metadataPda = getMetadataPda(mintPubkey);
