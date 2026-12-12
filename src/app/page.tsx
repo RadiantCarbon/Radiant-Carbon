@@ -88,7 +88,7 @@ export default function HomePage() {
             <h2 className="font-mono text-xl font-bold text-white" >
                 <span className="inline-flex items-center gap-2 font-mono text-xl text-white" >
                     <span className="text-xl leading-none text-purple-400" >•</span>
-                        < span > PLATFORM ARCHITECTURE & amp; FEATURES </span>
+                        < span > PLATFORM ARCHITECTURE &amp; FEATURES </span>
                             </span>
                             </h2>
 
