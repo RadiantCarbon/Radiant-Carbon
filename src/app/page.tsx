@@ -142,24 +142,24 @@ export default function HomePage() {
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 font-mono text-xs">
           {[
-            {
+             {
               title: 'BASE TOKEN CREATION',
-              price: `${SOL_PRICING.CREATE_TOKEN} SOL`,
+              price: SOL_PRICING.CREATE_TOKEN + ' SOL',
               detail: 'SPL Mint + IPFS Logo/JSON + Initial Supply Delivery',
             },
             {
               title: 'REVOKE FREEZE / MINT',
-              price: `${SOL_PRICING.REVOKE_FREEZE} SOL`,
+              price: SOL_PRICING.REVOKE_FREEZE + ' SOL',
               detail: 'Available at token creation or anytime in Token Center',
             },
             {
               title: 'REVOKE UPDATE AUTH',
-              price: `${ SOL_PRICING.REVOKE_UPDATE } SOL`,
+              price: SOL_PRICING.REVOKE_UPDATE + ' SOL',
               detail: 'Permanently locks token name, ticker, logo & links',
             },
             {
               title: 'MINT EXTRA SUPPLY',
-              price: `${ SOL_PRICING.MINT_MORE_SUPPLY } SOL`,
+              price: SOL_PRICING.MINT_MORE_SUPPLY + ' SOL',
               detail: 'Exclusive to Token Center (if Mint Authority is active)',
             },
           ].map((item) => (
