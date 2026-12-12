@@ -27,7 +27,7 @@ export default function RootLayout({
             <Navbar />
             < main className = "flex-1" > { children } </main>
                 < footer className = "border-t border-purple-950/50 bg-[#05030a]/90 py-6 text-center font-mono text-xs text-zinc-500" >
-                    Radiate Carbon // NON-CUSTODIAL SPL TOKEN PROTOCOL • BUILT ON SOLANA
+                     Radiant Carbon • NON-CUSTODIAL SPL TOKEN PROTOCOL • Built on Solana
                     </footer>
                     </div>
                     </WalletContextProvider>

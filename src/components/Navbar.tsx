@@ -60,7 +60,7 @@ export const Navbar = () => {
                         </div>
                         < div className = "flex flex-col" >
                             <span className="font-mono text-base font-extrabold tracking-widest text-white" >
-                                Radiant < span className = "text-purple-400" > Carbon </span>
+                                RADIANT < span className = "text-purple-400" > CARBON </span>
                                     </span>
                                     < span className = "font-mono text-[10px] uppercase tracking-widest text-purple-300/50" >
                                         SPL Token HUB
