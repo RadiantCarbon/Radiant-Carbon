@@ -11,7 +11,7 @@ const NAV_ITEMS = [
     { name: "Home", href: "/", icon: Terminal },
     { name: "Market", href: "/market", icon: Activity },
     { name: "Token Creator", href: "/create", icon: Rocket },
-    { name: "Token Center", href: "/manage", icon: ShieldCheck },
+    { name: "Token Center", href: "/admin", icon: ShieldCheck },
 ];
 
 export function Navbar() {
@@ -32,25 +32,25 @@ export function Navbar() {
         : "inline-block h-3.5 w-3.5 translate-x-1 transform rounded-full bg-zinc-950 transition-transform";
 
     return (
-        <header className="sticky top-0 z-50 border-b border-purple-950/50 bg-[#05030a]/90 backdrop-blur-md">
-            <div className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-                {/* Brand Logo: Radiant Carbon */}
-                <Link href="/" className="flex items-center gap-3.5 group">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400 transition-colors group-hover:border-purple-400/50 group-hover:bg-purple-500/20">
-                        <Terminal className="h-6 w-6" />
+        <header className="sticky top-0 z-50 border-b border-purple-950/60 bg-[#05030a]/95 pb-2 backdrop-blur-md">
+            <div className="flex h-24 w-full items-center justify-between px-4 sm:px-8 lg:px-12">
+                {/* Brand Logo Anchored Far Left: Radiant Carbon */}
+                <Link href="/" className="group flex items-center gap-4">
+                    <div className="flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-xl border border-purple-500/30 bg-purple-500/10 text-purple-400 transition-colors group-hover:border-purple-400/50 group-hover:bg-purple-500/20">
+                        <Terminal className="h-7 w-7 sm:h-8 sm:w-8" />
                     </div>
-                    <div className="flex flex-col">
-                        <span className="text-lg sm:text-xl font-bold tracking-tight text-zinc-100">
+                    <div className="flex flex-col leading-tight">
+                        <span className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-100">
                             Radiant <span className="text-purple-400">Carbon</span>
                         </span>
-                        <span className="font-mono text-[11px] uppercase tracking-widest text-zinc-400">
+                        <span className="mt-0.5 font-mono text-xs sm:text-sm font-medium uppercase tracking-widest text-zinc-400">
                             SPL TOKEN PROTOCOL
                         </span>
                     </div>
                 </Link>
 
                 {/* Center Navigation Tabs: Home | Market | Token Creator | Token Center */}
-                <nav className="hidden md:flex items-center gap-1.5 rounded-xl border border-purple-950/60 bg-zinc-900/40 p-1.5">
+                <nav className="hidden lg:flex items-center gap-1.5 rounded-xl border border-purple-950/60 bg-zinc-900/40 p-1.5">
                     {NAV_ITEMS.map((item) => {
                         const Icon = item.icon;
                         const isActive =
@@ -89,8 +89,8 @@ export function Navbar() {
                 </div>
             </div>
 
-            {/* Mobile Navigation Bar */}
-            <nav className="flex md:hidden items-center justify-around border-t border-purple-950/50 bg-[#05030a] px-2 py-2.5">
+            {/* Tablet & Mobile Navigation Bar */}
+            <nav className="flex lg:hidden items-center justify-around border-t border-purple-950/50 bg-[#05030a] px-2 pt-2.5 pb-1">
                 {NAV_ITEMS.map((item) => {
                     const isActive =
                         item.href === "/"
